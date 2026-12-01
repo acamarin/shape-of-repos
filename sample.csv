@@ -1,0 +1,9 @@
+id,repo,sha,agent_context,scale,truth_location,contributors_12m,status
+amd-website,local,,single+mandatory,solo-site,in-repo,1,M1
+repo-visualizer,githubocto/repo-visualizer,a999615bdab7,none,small-tool,in-repo,0,extracted
+agents-md,agentsmd/agents.md,d001185d792e,single,small-site,in-repo,12,extracted
+astro,withastro/astro,009ec2469ef0,single,monorepo,docs-site,374,extracted
+codex,openai/codex,33aab1f2c6d1,nested-only,monorepo,in-repo,570,extracted
+tbd-layered-lib,,,layered,mid-library,in-repo,,to-find
+tbd-wiki,,,none,mid-app,wiki,,to-find
+tbd-claude-md,,,claude-md-only,small-app,in-repo,,to-find

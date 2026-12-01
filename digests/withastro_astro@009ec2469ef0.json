@@ -1,0 +1,72 @@
+{
+ "repo": "https://github.com/withastro/astro",
+ "sha": "009ec2469ef0",
+ "extracted_at": "2026-12-01T14:09:26Z",
+ "classes": {
+  "code": {
+   "files": 5248,
+   "tokens": 2366671
+  },
+  "docs": {
+   "files": 376,
+   "tokens": 996873
+  },
+  "content": {
+   "files": 1193,
+   "tokens": 151782
+  },
+  "ci": {
+   "files": 24,
+   "tokens": 16313
+  },
+  "context": {
+   "files": 1,
+   "tokens": 2243
+  },
+  "other": {
+   "files": 282,
+   "tokens": 102886
+  }
+ },
+ "context": [
+  {
+   "path": "AGENTS.md",
+   "tokens": 2243,
+   "root": true,
+   "last_commit": "16e9049ea8",
+   "commits_behind": 11,
+   "refs": [
+    ".agents/skills/writing-comments/SKILL.md",
+    "biome.jsonc",
+    "reference/optimize-deps.md",
+    "reference/unit-testing.md",
+    ".agents/skills/writing-comments/SKILL.md",
+    "packages/astro/src/core/create-vite.ts",
+    "packages/astro/src/types/public/config.ts",
+    "packages/astro/src/vite-plugin-environment/index.ts",
+    "packages/runtime/src/internal/core/errors/errors-data.ts",
+    "reference/optimize-deps.md",
+    "reference/unit-testing.md"
+   ],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  }
+ ],
+ "load": {
+  "tokens": 2243,
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "tokens": 2243
+   }
+  ]
+ },
+ "readme_tokens": 2087,
+ "ci": {
+  "workflows": 24,
+  "jobs": 32
+ },
+ "contributors_12m": 374,
+ "risks": []
+}

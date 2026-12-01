@@ -1,0 +1,106 @@
+{
+ "repo": "https://github.com/openai/codex",
+ "sha": "33aab1f2c6d1",
+ "extracted_at": "2026-12-01T14:09:27Z",
+ "classes": {
+  "code": {
+   "files": 7401,
+   "tokens": 23703229
+  },
+  "docs": {
+   "files": 261,
+   "tokens": 248579
+  },
+  "content": {
+   "files": 631,
+   "tokens": 1646921
+  },
+  "ci": {
+   "files": 31,
+   "tokens": 81359
+  },
+  "context": {
+   "files": 5,
+   "tokens": 1145
+  },
+  "other": {
+   "files": 2249,
+   "tokens": 1210896
+  }
+ },
+ "context": [
+  {
+   "path": "codex-rs/code-mode-host/AGENTS.md",
+   "tokens": 39,
+   "root": false,
+   "last_commit": "2d1984b9f7",
+   "commits_behind": 23,
+   "refs": [],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  },
+  {
+   "path": "codex-rs/exec-server/src/sandbox_integrity/AGENTS.md",
+   "tokens": 679,
+   "root": false,
+   "last_commit": "c332754aa3",
+   "commits_behind": 0,
+   "refs": [],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  },
+  {
+   "path": "codex-rs/rollout-trace/AGENTS.md",
+   "tokens": 225,
+   "root": false,
+   "last_commit": "94fc729602",
+   "commits_behind": 12,
+   "refs": [],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  },
+  {
+   "path": "codex-rs/tui/src/bottom_pane/AGENTS.md",
+   "tokens": 141,
+   "root": false,
+   "last_commit": "f0f483e8b2",
+   "commits_behind": 419,
+   "refs": [],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  },
+  {
+   "path": "codex-rs/tui/src/ui_tree/AGENTS.md",
+   "tokens": 61,
+   "root": false,
+   "last_commit": "e251a64500",
+   "commits_behind": 0,
+   "refs": [],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  }
+ ],
+ "load": {
+  "tokens": 0,
+  "files": []
+ },
+ "readme_tokens": 833,
+ "ci": {
+  "workflows": 28,
+  "jobs": 107
+ },
+ "contributors_12m": 570,
+ "risks": [
+  {
+   "id": "R-STALE",
+   "severity": "medium",
+   "at": "codex-rs/tui/src/bottom_pane/AGENTS.md",
+   "note": "419 non-doc commits since last update."
+  }
+ ]
+}

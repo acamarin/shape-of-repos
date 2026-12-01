@@ -1,0 +1,185 @@
+{
+ "title": "The shape of the repo \u00b7 openai/codex @ 33aab1f",
+ "mode": "single",
+ "display": "glyph",
+ "nodes": [
+  {
+   "id": "t0",
+   "u": 0.0,
+   "v": 1.6,
+   "size": 0.3,
+   "label": "\u2026/code-mode-host/AGENTS.md \u00b7 <1k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t1",
+   "u": 1.8,
+   "v": 2.4,
+   "size": 0.3,
+   "label": "\u2026/sandbox_integrity/AGENTS.md \u00b7 <1k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t2",
+   "u": 3.6,
+   "v": 1.6,
+   "size": 0.3,
+   "label": "\u2026/rollout-trace/AGENTS.md \u00b7 <1k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t3",
+   "u": 5.4,
+   "v": 2.4,
+   "size": 0.3,
+   "label": "\u2026/bottom_pane/AGENTS.md \u00b7 <1k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t4",
+   "u": 7.2,
+   "v": 1.6,
+   "size": 0.3,
+   "label": "+1 nested context \u00b7 <1k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t5",
+   "u": 9.0,
+   "v": 2.4,
+   "size": 0.37,
+   "label": "docs \u00b7 249k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "code",
+   "u": 6.0,
+   "v": 5.0,
+   "size": 1.0,
+   "label": "code \u00b7 23703k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "content",
+   "u": 6.8,
+   "v": 8.4,
+   "size": 0.48,
+   "label": "content/data \u00b7 1647k",
+   "labelSize": 1.2
+  }
+ ],
+ "actors": [
+  {
+   "id": "agent",
+   "u": 2.8,
+   "v": 4.6,
+   "heading": 135,
+   "role": "actor",
+   "size": 1,
+   "label": "coding agent",
+   "labelSize": 1.2
+  },
+  {
+   "id": "maint",
+   "u": 0.4,
+   "v": 5.6,
+   "heading": 135,
+   "role": "facilitator",
+   "size": 1,
+   "label": "maintainer",
+   "labelSize": 1.2
+  }
+ ],
+ "teams": [
+  {
+   "id": "contrib",
+   "u": 0.4,
+   "v": 7.6,
+   "heading": 135,
+   "size": 0.5,
+   "members": 6,
+   "label": "570 contributors \u00b7 12 mo"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "ci",
+   "u": 8.6,
+   "v": 5.6,
+   "r": 0.6,
+   "items": 24
+  }
+ ],
+ "arrows": [
+  {
+   "from": "t0",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "t1",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "t2",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "t3",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "t4",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "t5",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "agent",
+   "to": "code",
+   "label": "edits"
+  },
+  {
+   "from": "code",
+   "to": "ci"
+  },
+  {
+   "from": "content",
+   "to": "ci",
+   "dashed": true
+  },
+  {
+   "from": "maint",
+   "to": "agent",
+   "bend": 0.3
+  }
+ ],
+ "risks": [
+  {
+   "id": "R1",
+   "u": 5.4,
+   "v": 2.4,
+   "w": 1.3,
+   "d": 1.3,
+   "severity": "medium",
+   "label": "R-STALE",
+   "note": "419 non-doc commits since last update."
+  }
+ ],
+ "notes": [
+  {
+   "u": 9.4,
+   "v": 0.2,
+   "text": "startup load <1k tokens",
+   "size": 0.3
+  }
+ ],
+ "insets": []
+}

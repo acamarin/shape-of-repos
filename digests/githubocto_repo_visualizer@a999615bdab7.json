@@ -1,0 +1,43 @@
+{
+ "repo": "https://github.com/githubocto/repo-visualizer",
+ "sha": "a999615bdab7",
+ "extracted_at": "2026-12-01T14:09:25Z",
+ "classes": {
+  "code": {
+   "files": 10,
+   "tokens": 246041
+  },
+  "docs": {
+   "files": 1,
+   "tokens": 1076
+  },
+  "content": {
+   "files": 4,
+   "tokens": 6331
+  },
+  "ci": {
+   "files": 1,
+   "tokens": 130
+  },
+  "context": {
+   "files": 0,
+   "tokens": 0
+  },
+  "other": {
+   "files": 5,
+   "tokens": 6125
+  }
+ },
+ "context": [],
+ "load": {
+  "tokens": 0,
+  "files": []
+ },
+ "readme_tokens": 1076,
+ "ci": {
+  "workflows": 1,
+  "jobs": 1
+ },
+ "contributors_12m": 0,
+ "risks": []
+}

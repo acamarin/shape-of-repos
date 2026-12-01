@@ -1,0 +1,62 @@
+{
+ "repo": "https://github.com/agentsmd/agents.md",
+ "sha": "d001185d792e",
+ "extracted_at": "2026-12-01T14:09:25Z",
+ "classes": {
+  "code": {
+   "files": 23,
+   "tokens": 13321
+  },
+  "docs": {
+   "files": 1,
+   "tokens": 503
+  },
+  "content": {
+   "files": 2,
+   "tokens": 310
+  },
+  "ci": {
+   "files": 0,
+   "tokens": 0
+  },
+  "context": {
+   "files": 1,
+   "tokens": 507
+  },
+  "other": {
+   "files": 29,
+   "tokens": 16022
+  }
+ },
+ "context": [
+  {
+   "path": "AGENTS.md",
+   "tokens": 507,
+   "root": true,
+   "last_commit": "ba9474a69e",
+   "commits_behind": 36,
+   "refs": [
+    "pnpm-lock.yaml"
+   ],
+   "mandatory": [],
+   "imports": [],
+   "broken": []
+  }
+ ],
+ "load": {
+  "tokens": 507,
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "tokens": 507
+   }
+  ]
+ },
+ "readme_tokens": 503,
+ "ci": {
+  "workflows": 0,
+  "jobs": 0
+ },
+ "contributors_12m": 12,
+ "risks": []
+}

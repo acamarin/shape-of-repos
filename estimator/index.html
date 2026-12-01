@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confusion cost estimator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics desk, calm and exact; a money tool for one product owner.
+   IDEA: a transit departure board for cost: one big readout, three lines that "arrive" as bars.
+   PICTURE: the live monthly total, large, with a stacked bar and three ruled rows below it.
+   COLOUR and TYPE: deep green ground, white, lime-white, coral for over-cost; Inter Tight + Inter.
+   LAYOUT: result band on top (green), inputs below in three groups with the interview question beside each. */
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0e1a17);--ink:light-dark(#10201c,#e8efe9);--mute:light-dark(#4d5f5a,#9fb2ab);--line:light-dark(#d9e2de,#24332f);--field:light-dark(#f4f7f5,#15241f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:22px}
+.top{background:var(--g);color:#fff}
+.top p{color:var(--lime);max-width:62ch;margin:.6em 0 0}
+.readout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:28px}
+.big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(56px,9vw,112px);line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;font-weight:600;color:var(--lime);margin-left:.2em}
+.yr{color:var(--lime);margin-top:8px;font-variant-numeric:tabular-nums}
+.stack-bar{display:flex;height:22px;border-radius:3px;overflow:hidden;background:#0b5a4e;margin:6px 0 14px}
+.stack-bar i{display:block;height:100%;transition:width .35s ease}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid #2e6c61}
+.rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid #2e6c61}
+.rows .sw{width:12px;height:12px;border-radius:2px;align-self:center}
+.rows b{font-weight:600}.rows span.v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.rows em{display:block;font-style:normal;color:var(--lime);font-size:13px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.presets button,.act button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--lime);background:transparent;color:#fff;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,40px)}
+fieldset{border:0;border-top:3px solid var(--g);padding:16px 0 0;margin:0}
+:root[data-theme=dark] fieldset{border-top-color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) fieldset{border-top-color:var(--lime)}}
+legend{padding:0}
+.ask{color:var(--mute);font-size:14px;margin:6px 0 14px}
+label{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+label span small{display:block;color:var(--mute);font-size:13px}
+input,select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+select{text-align:left}
+.flag{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--coral);background:var(--field);font-size:14px;display:none}
+.flag.on{display:block}
+.notes{color:var(--mute);font-size:14px;max-width:80ch}
+.notes h2{color:var(--ink);margin-bottom:8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.act button{border-color:var(--g);color:var(--ink)}
+:root[data-theme=dark] .act button{border-color:var(--lime)}
+#copied{color:var(--mute);font-size:14px}
+code{overflow-wrap:anywhere}
+@media(max-width:600px){.readout{grid-template-columns:minmax(0,1fr)}label{grid-template-columns:minmax(0,1fr) 110px}}
+@media(prefers-reduced-motion:reduce){.stack-bar i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band top">
+ <div class="wrap">
+  <h1 id="finding">Confusion costs this team about $0 a month</h1>
+  <p>This estimate shows what a team pays when people and coding agents work from unclear or stale product truth. It is a hypothesis to test with real data, not a measurement.</p>
+  <div class="readout">
+   <div>
+    <div class="big" id="total">$0<small>/ month</small></div>
+    <div class="yr" id="year">$0 a year · $0 per developer a month</div>
+    <div class="presets" role="group" aria-label="Team presets">
+     <button data-p="solo">Solo builder</button><button data-p="startup">Startup · 12</button><button data-p="scaleup">Scale-up · 60</button><button data-p="enterprise">Enterprise · 300</button>
+    </div>
+   </div>
+   <div>
+    <div class="stack-bar" id="bar" aria-hidden="true"></div>
+    <ul class="rows" id="rows"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <form class="groups" id="f" autocomplete="off">
+   <fieldset>
+    <legend><h2>1 · Team and agent use</h2></legend>
+    <p class="ask">Ask: "How many people use coding agents, and how often?"</p>
+    <label><span>Developers who use agents</span><input id="devs" type="number" min="1" step="1"></label>
+    <label><span>Active days a month</span><input id="days" type="number" min="1" max="31" step="1"></label>
+    <label><span>Agent sessions per developer a day</span><input id="sess" type="number" min="0" step="1"></label>
+    <label><span>Turns per session<small>messages in one session</small></span><input id="turns" type="number" min="1" step="1"></label>
+    <label><span>Loaded hourly rate ($)<small>salary + overhead</small></span><input id="rate" type="number" min="0" step="5"></label>
+   </fieldset>
+   <fieldset>
+    <legend><h2>2 · Rework from stale truth</h2></legend>
+    <p class="ask">Ask: "When did someone, or an agent, act on something outdated? What did it cost to fix?"</p>
+    <label><span>Incidents a month<small>whole team</small></span><input id="inc" type="number" min="0" step="1"></label>
+    <label><span>Hours to fix one incident</span><input id="hfix" type="number" min="0" step="0.5"></label>
+    <label><span>Review hours per developer a week<small>checking agent output for context errors</small></span><input id="rev" type="number" min="0" step="0.25"></label>
+   </fieldset>
+   <fieldset>
+    <legend><h2>3 · Context tax</h2></legend>
+    <p class="ask">Ask: "What does an agent have to read before it can start?" Use the startup load from the repo's shape.</p>
+    <label><span>Startup load (tokens)<small>read at the start, carried each turn</small></span><input id="load" type="number" min="0" step="1000"></label>
+    <label><span>Signal share (%)<small>part of the load the task needs</small></span><input id="sig" type="number" min="0" max="100" step="5"></label>
+    <label><span>Model</span><select id="model">
+     <option value="4|0.05">Claude Opus 5.5 · $4/MTok</option>
+     <option value="2|0.05">Claude Sonnet 5.5 · $2/MTok</option>
+     <option value="0.1|0.1">Claude Haiku 5.5 · $0.10/MTok</option>
+     <option value="8|0.025">Claude Fable 5.2 · $8/MTok</option>
+    </select></label>
+    <p class="flag" id="flag"></p>
+   </fieldset>
+  </form>
+  <div class="act">
+   <button type="button" id="copy">Copy summary for notes</button><span id="copied" aria-live="polite"></span>
+  </div>
+ </div>
+</section>
+
+<section class="band notes">
+ <div class="wrap">
+  <h2>How it is calculated</h2>
+  <p><b>Rework</b> = incidents × hours × rate. <b>Review</b> = developers × review hours a week × 4.33 × rate.</p>
+  <p><b>Context tax</b> = sessions × load × price × (1.25 cache write + turns × cache-read multiplier). Over-cost = context tax × (1 − signal share). The load is sent again on each turn as a cached read, so turns multiply it.</p>
+  <p>Limits: this is a simplified model. Context compaction, the point where a file is read, and output tokens change real cost. Teams on a subscription do not pay per token: for them the context tax shows up as usage limits, not dollars. Prices are Anthropic list prices from December 2026, so check them before you use the numbers.</p>
+  <p>Part of <i>Shape of repos</i>, an Agent Experience Design project by Alejandro Marin, which applies The Shape of Clarity notation.</p>
+ </div>
+</section>
+
+<script>
+{
+const P={
+ solo:{devs:1,days:20,sess:8,turns:25,rate:95,inc:1,hfix:3,rev:0.5,load:59000,sig:30,model:"4|0.05"},
+ startup:{devs:12,days:20,sess:8,turns:25,rate:95,inc:4,hfix:6,rev:1,load:30000,sig:40,model:"4|0.05"},
+ scaleup:{devs:60,days:20,sess:10,turns:30,rate:110,inc:15,hfix:8,rev:1,load:45000,sig:35,model:"2|0.05"},
+ enterprise:{devs:300,days:20,sess:10,turns:30,rate:120,inc:60,hfix:10,rev:1,load:60000,sig:30,model:"2|0.05"}
+};
+const ids=["devs","days","sess","turns","rate","inc","hfix","rev","load","sig","model"];
+const $=id=>document.getElementById(id);
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+const COL={rework:"#ff6f59",review:"#e6f5c8",ctx:"#7fd1b9"};
+
+function calc(v){
+ const [price,rr]=v.model.split("|").map(Number);
+ const sessions=v.devs*v.sess*v.days;
+ const perSession=v.load*price/1e6*(1.25+v.turns*rr);
+ const ctx=sessions*perSession;
+ const ctxOver=ctx*(1-v.sig/100);
+ const rework=v.inc*v.hfix*v.rate;
+ const review=v.devs*v.rev*4.33*v.rate;
+ const total=rework+review+ctxOver;
+ return {sessions,perSession,ctx,ctxOver,rework,review,total};
+}
+
+function read(){const v={};for(const k of ids){const e=$(k);v[k]=k==="model"?e.value:Math.max(0,Number(e.value)||0)}return v}
+
+function render(){
+ const v=read(),r=calc(v);
+ $("finding").textContent="Confusion costs this team about "+usd(r.total)+" a month";
+ $("total").firstChild.textContent=usd(r.total);
+ $("year").textContent=usd(r.total*12)+" a year · "+usd(r.total/Math.max(v.devs,1))+" per developer a month";
+ const lines=[
+  ["rework","Rework from stale truth",r.rework,v.inc+" incidents × "+v.hfix+" h"],
+  ["review","Review of agent output",r.review,v.rev+" h a week × "+v.devs+" developers"],
+  ["ctx","Context over-cost",r.ctxOver,"$"+r.perSession.toFixed(2)+" per session · "+r.sessions.toLocaleString("en-US")+" sessions"]
+ ];
+ const t=r.total||1;
+ $("bar").innerHTML=lines.map(([k,,n])=>'<i style="width:'+(100*n/t).toFixed(2)+'%;background:'+COL[k]+'"></i>').join("");
+ $("rows").innerHTML=lines.map(([k,l,n,d])=>'<li><span class="sw" style="background:'+COL[k]+'"></span><span><b>'+l+'</b><em>'+d+'</em></span><span class="v">'+usd(n)+'</span></li>').join("");
+ const f=$("flag");
+ if(v.load>20000){f.className="flag on";f.textContent="Startup load is "+Math.round(v.load/1000)+"k tokens. Above about 20k (10% of a 200k window), answers can get worse as well as costlier."}
+ else f.className="flag";
+}
+
+function apply(name){
+ const p=P[name]||P.startup;
+ for(const k of ids)$(k).value=p[k];
+ document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===name));
+ render();
+}
+
+$("f").addEventListener("input",()=>{document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{apply(b.dataset.p);try{history.replaceState(null,"","#"+b.dataset.p)}catch(e){}}));
+$("copy").addEventListener("click",async()=>{
+ const v=read(),r=calc(v);
+ const txt="Confusion cost estimate (hypothesis)\nTeam: "+v.devs+" devs, "+v.sess+" sessions/day, "+v.turns+" turns\nRework: "+usd(r.rework)+"/mo · Review: "+usd(r.review)+"/mo · Context over-cost: "+usd(r.ctxOver)+"/mo\nTotal: "+usd(r.total)+"/mo ("+usd(r.total*12)+"/yr)\nLoad "+v.load+" tokens, signal "+v.sig+"%, model "+$("model").selectedOptions[0].text;
+ try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied."}catch(e){$("copied").textContent="Copy is blocked here. Select the numbers above instead."}
+});
+window.addEventListener("hashchange",()=>apply(location.hash.slice(1)));
+apply(location.hash.slice(1)||"startup");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+ "title": "The shape of the repo \u00b7 withastro/astro @ 009ec24",
+ "mode": "single",
+ "display": "glyph",
+ "nodes": [
+  {
+   "id": "t0",
+   "u": 0.0,
+   "v": 1.6,
+   "size": 0.32,
+   "label": "AGENTS.md \u00b7 2k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "t1",
+   "u": 9.0,
+   "v": 2.4,
+   "size": 0.75,
+   "label": "docs \u00b7 997k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "code",
+   "u": 6.0,
+   "v": 5.0,
+   "size": 1.0,
+   "label": "code \u00b7 2367k",
+   "labelSize": 1.2
+  },
+  {
+   "id": "content",
+   "u": 6.8,
+   "v": 8.4,
+   "size": 0.48,
+   "label": "content/data \u00b7 152k",
+   "labelSize": 1.2
+  }
+ ],
+ "actors": [
+  {
+   "id": "agent",
+   "u": 2.8,
+   "v": 4.6,
+   "heading": 135,
+   "role": "actor",
+   "size": 1,
+   "label": "coding agent",
+   "labelSize": 1.2
+  },
+  {
+   "id": "maint",
+   "u": 0.4,
+   "v": 5.6,
+   "heading": 135,
+   "role": "facilitator",
+   "size": 1,
+   "label": "maintainer",
+   "labelSize": 1.2
+  }
+ ],
+ "teams": [
+  {
+   "id": "contrib",
+   "u": 0.4,
+   "v": 7.6,
+   "heading": 135,
+   "size": 0.5,
+   "members": 6,
+   "label": "374 contributors \u00b7 12 mo"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "ci",
+   "u": 8.6,
+   "v": 5.6,
+   "r": 0.6,
+   "items": 24
+  }
+ ],
+ "arrows": [
+  {
+   "from": "t0",
+   "to": "agent",
+   "weight": 2.4
+  },
+  {
+   "from": "t1",
+   "to": "agent",
+   "dashed": true
+  },
+  {
+   "from": "agent",
+   "to": "code",
+   "label": "edits"
+  },
+  {
+   "from": "code",
+   "to": "ci"
+  },
+  {
+   "from": "content",
+   "to": "ci",
+   "dashed": true
+  },
+  {
+   "from": "maint",
+   "to": "agent",
+   "bend": 0.3
+  }
+ ],
+ "risks": [],
+ "notes": [
+  {
+   "u": 9.4,
+   "v": 0.2,
+   "text": "startup load 2k tokens",
+   "size": 0.3
+  }
+ ],
+ "insets": []
+}
