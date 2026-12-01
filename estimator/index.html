@@ -5,55 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confusion cost estimator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: graphics desk, calm and exact; a money tool for one product owner.
+/* Styled with the AMD Design System: cream ground, graphite band, Inter only, yellow fill for the active choice.
+   VOICE: graphics desk, calm and exact; a money tool for one product owner.
    IDEA: a transit departure board for cost: one big readout, three lines that "arrive" as bars.
    PICTURE: the live monthly total, large, with a stacked bar and three ruled rows below it.
-   COLOUR and TYPE: deep green ground, white, lime-white, coral for over-cost; Inter Tight + Inter.
+   COLOUR and TYPE: cream ground, graphite band, ink text, risk red / coral / teal bars; Inter only.
    LAYOUT: result band on top (green), inputs below in three groups with the interview question beside each. */
-:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0e1a17);--ink:light-dark(#10201c,#e8efe9);--mute:light-dark(#4d5f5a,#9fb2ab);--line:light-dark(#d9e2de,#24332f);--field:light-dark(#f4f7f5,#15241f)}
+:root{color-scheme:light;--g:#2a2b34;--lime:#d0ced6;--coral:#d9412e;--bg:#f8f7f2;--ink:#3a3a46;--mute:#56544d;--line:rgba(58,58,70,.14);--field:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:22px}
-.top{background:var(--g);color:#fff}
+.top{background:linear-gradient(160deg,rgba(42,43,52,.97),rgba(22,23,29,.98));color:#f8f7f2}
 .top p{color:var(--lime);max-width:62ch;margin:.6em 0 0}
 .readout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:28px}
-.big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(56px,9vw,112px);line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font-family:Inter,sans-serif;font-weight:200;letter-spacing:-.02em;font-size:clamp(56px,9vw,112px);line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
 .big small{font-size:.32em;font-weight:600;color:var(--lime);margin-left:.2em}
 .yr{color:var(--lime);margin-top:8px;font-variant-numeric:tabular-nums}
-.stack-bar{display:flex;height:22px;border-radius:3px;overflow:hidden;background:#0b5a4e;margin:6px 0 14px}
+.stack-bar{display:flex;height:22px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.12);margin:6px 0 14px}
 .stack-bar i{display:block;height:100%;transition:width .35s ease}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid #2e6c61}
-.rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid #2e6c61}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .rows .sw{width:12px;height:12px;border-radius:2px;align-self:center}
 .rows b{font-weight:600}.rows span.v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .rows em{display:block;font-style:normal;color:var(--lime);font-size:13px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.presets button,.act button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--lime);background:transparent;color:#fff;cursor:pointer}
-.presets button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+.presets button,.act button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.14);color:#f8f7f2;cursor:pointer}
+.presets button[aria-pressed=true]{background:#f7ea48;color:#3a3a46;border-color:#f7ea48}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,40px)}
-fieldset{border:0;border-top:3px solid var(--g);padding:16px 0 0;margin:0}
-:root[data-theme=dark] fieldset{border-top-color:var(--lime)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) fieldset{border-top-color:var(--lime)}}
+fieldset{border:0;border-top:3px solid #3a3a46;padding:16px 0 0;margin:0}
 legend{padding:0}
 .ask{color:var(--mute);font-size:14px;margin:6px 0 14px}
 label{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 label span small{display:block;color:var(--mute);font-size:13px}
-input,select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input,select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:var(--field);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 select{text-align:left}
 .flag{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--coral);background:var(--field);font-size:14px;display:none}
 .flag.on{display:block}
 .notes{color:var(--mute);font-size:14px;max-width:80ch}
 .notes h2{color:var(--ink);margin-bottom:8px}
 .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.act button{border-color:var(--g);color:var(--ink)}
-:root[data-theme=dark] .act button{border-color:var(--lime)}
+.act button{background:#f5f4ef;border-color:transparent;color:var(--ink)}
 #copied{color:var(--mute);font-size:14px}
 code{overflow-wrap:anywhere}
 @media(max-width:600px){.readout{grid-template-columns:minmax(0,1fr)}label{grid-template-columns:minmax(0,1fr) 110px}}
@@ -141,7 +139,7 @@ const P={
 const ids=["devs","days","sess","turns","rate","inc","hfix","rev","load","sig","model"];
 const $=id=>document.getElementById(id);
 const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
-const COL={rework:"#ff6f59",review:"#e6f5c8",ctx:"#7fd1b9"};
+const COL={rework:"#d9412e",review:"#e6835e",ctx:"#85c8cb"};
 
 function calc(v){
  const [price,rr]=v.model.split("|").map(Number);
@@ -192,6 +190,10 @@ $("copy").addEventListener("click",async()=>{
 });
 window.addEventListener("hashchange",()=>apply(location.hash.slice(1)));
 apply(location.hash.slice(1)||"startup");
+// Opened from the Shape of repos app: ?load=…&devs=… prefill the scenario.
+try{const q=new URLSearchParams(location.search);let n=0;for(const k of ids){if(q.has(k)&&k!=="model"){$(k).value=Math.max(0,Number(q.get(k))||0);n++}}if(n)render()}catch(e){}
+// Read by the app's report: one plain-text summary of the current scenario.
+window.estimatorSummary=()=>{const v=read(),r=calc(v);return "Team: "+v.devs+" devs, "+v.sess+" sessions/day, "+v.turns+" turns/session, "+v.days+" days/month\nRework: "+usd(r.rework)+"/mo · Review: "+usd(r.review)+"/mo · Context over-cost: "+usd(r.ctxOver)+"/mo\nTotal: "+usd(r.total)+"/mo ("+usd(r.total*12)+"/yr)\nStartup load "+v.load+" tokens, signal "+v.sig+"%, "+$("model").selectedOptions[0].text};
 }
 </script>
 </body>

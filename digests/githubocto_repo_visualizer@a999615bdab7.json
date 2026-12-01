@@ -1,7 +1,11 @@
 {
+ "tool": "shape-of-repos 0.2",
  "repo": "https://github.com/githubocto/repo-visualizer",
+ "kind": "github",
  "sha": "a999615bdab7",
- "extracted_at": "2026-12-01T14:09:25Z",
+ "as_of": null,
+ "commit_date": "2023-04-18",
+ "extracted_at": "2026-12-01T20:46:38Z",
  "classes": {
   "code": {
    "files": 10,
@@ -24,8 +28,8 @@
    "tokens": 0
   },
   "other": {
-   "files": 5,
-   "tokens": 6125
+   "files": 0,
+   "tokens": 0
   }
  },
  "context": [],
@@ -33,11 +37,12 @@
   "tokens": 0,
   "files": []
  },
+ "referenced": [],
  "readme_tokens": 1076,
  "ci": {
   "workflows": 1,
   "jobs": 1
  },
- "contributors_12m": 0,
+ "contributors_12m": 5,
  "risks": []
 }

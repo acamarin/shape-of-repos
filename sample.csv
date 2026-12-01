@@ -1,5 +1,5 @@
 id,repo,sha,agent_context,scale,truth_location,contributors_12m,status
-amd-website,local,,single+mandatory,solo-site,in-repo,1,M1
+amd-website,local,,single+index,solo-site,in-repo,1,M1-partial: load 68k->15k
 repo-visualizer,githubocto/repo-visualizer,a999615bdab7,none,small-tool,in-repo,0,extracted
 agents-md,agentsmd/agents.md,d001185d792e,single,small-site,in-repo,12,extracted
 astro,withastro/astro,009ec2469ef0,single,monorepo,docs-site,374,extracted

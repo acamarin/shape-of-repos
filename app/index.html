@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape of repos</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* AMD Design System (Paper theme): cream ground, glass cards, ink type, one yellow. Tokens from the AMD Design System artifact. */
+:root{--brand-ink:#3a3a46;--brand-cream:#f8f7f2;--brand-yellow:#f7ea48;--brand-yellow-light:#f7f2a4;--brand-teal:#85c8cb;--brand-mint:#c0e1e0;--brand-coral:#e6835e;--brand-gray:#a19ea8;--color-card:#f5f4ef;--color-instrument:rgba(255,255,255,.45);--color-hairline:rgba(58,58,70,.14);--color-muted:#56544d;--glass-bg:rgba(248,247,242,.52);--glass-edge:rgba(255,255,255,.55);--glass-blur:2px;--glass-sat:140%;--sob-risk:#d9412e;--radius-lg:22px;--radius-md:14px;--radius-full:999px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--brand-cream);color:var(--brand-ink);font:16px/24px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 24px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.symbol{width:40px;height:auto;color:var(--brand-ink);flex:0 0 auto}
+h1{font-size:36px;line-height:48px;font-weight:500;letter-spacing:-.02em;margin:0}
+.lede{margin:4px 0 24px;color:var(--color-muted);max-width:50ch}
+.eyebrow{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin:0 0 8px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
+input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:var(--radius-full);border:0;padding:0 16px;background:#fff;color:var(--brand-ink);text-transform:none;letter-spacing:0}
+#src{width:min(560px,86vw)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 24px;border-radius:var(--radius-full);border:0;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;color:var(--brand-ink);background:var(--color-card)}
+.btn:hover{background:#fff}
+.btn-primary{background:var(--brand-yellow)}
+.btn-primary:hover{background:var(--brand-yellow-light)}
+.btn-dark{background:var(--brand-ink);color:var(--color-card)}
+.btn-dark:hover{background:var(--brand-yellow);color:var(--brand-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand-ink);outline-offset:2px}
+#status{min-height:24px;font-size:14px;color:var(--color-muted);margin-top:12px}
+#status.err{color:var(--brand-ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-bottom:64px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(var(--glass-bg),var(--glass-bg)) padding-box,linear-gradient(to bottom,var(--glass-edge),transparent) border-box;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));border:1px solid transparent;border-radius:var(--radius-lg);padding:32px}
+@supports not (backdrop-filter:blur(1px)){.card{background:rgba(248,247,242,.72);border-color:var(--glass-edge)}}
+#stage{position:relative;min-height:460px}
+#stage svg{width:100%;height:auto;display:block}
+#empty{color:var(--color-muted);padding:96px 16px;text-align:center;max-width:50ch;margin:0 auto}
+.big{font-size:36px;line-height:48px;font-weight:200;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sub{color:var(--color-muted);font-size:14px;line-height:20px}
+h2{font-size:20px;line-height:24px;font-weight:500;letter-spacing:-.02em;margin:24px 0 8px}
+hr{border:0;border-top:1px solid var(--color-hairline);margin:16px 0}
+ul.risks{list-style:none;margin:0;padding:0}
+ul.risks li{padding:12px 0;border-bottom:1px solid var(--color-hairline);font-size:14px;line-height:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--radius-full);background:var(--color-card);font-size:12px;font-weight:500;margin-right:8px}
+.chip i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.legend{display:grid;grid-template-columns:28px 1fr;gap:8px 12px;align-items:center;font-size:14px;line-height:20px}
+#tip{position:fixed;pointer-events:none;background:var(--brand-ink);color:var(--brand-cream);font-size:14px;line-height:20px;padding:12px 16px;border-radius:var(--radius-md);max-width:320px;display:none;z-index:10}
+#tip b{display:block;font-weight:600;margin-bottom:4px;word-break:break-all}
+#tip .r{color:#d0ced6}
+#baseline{display:none;margin-top:24px;padding-top:16px;border-top:1px solid var(--color-hairline)}
+#baseline h2{margin-top:0}
+.delta{font-weight:600;color:var(--brand-ink)}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(760px,100vw);background:var(--brand-cream);border-left:1px solid var(--color-hairline);transform:translateX(105%);transition:transform .25s ease;z-index:20;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--color-hairline)}
+#drawer iframe{border:0;flex:1;width:100%}
+footer{padding:48px 0 64px;border-top:1px solid var(--color-hairline);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.logotype{width:180px;height:auto;color:var(--brand-ink);display:block}
+footer p{margin:0;color:var(--color-muted);font-size:14px;line-height:20px;max-width:60ch}
+footer a{color:inherit}
+g.hit{cursor:pointer}
+g.hit:hover .shape{filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="top">
+  <div>
+   <span class="eyebrow">Agent experience · open source</span>
+   <h1>Shape of repos</h1>
+   <p class="lede">See what a person or an AI agent must read before it can act in a codebase.</p>
+  </div>
+  <a href="https://www.alejandromarin.design" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design (opens in a new tab)"><svg class="symbol" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 802 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M666.64 689.1L640.18 484.66H137V683.93C137 822.09 242.38 935.64 376.92 942.44C381.17 942.66 385.48 942.77 389.74 942.77C504.6 942.77 605.28 865.37 634.57 754.55C635.052 752.722 636.224 751.151 637.84 750.17C648.149 743.987 656.389 734.882 661.517 724.01C666.644 713.137 668.427 700.987 666.64 689.1ZM576.18 724.1C559.18 817.1 475.11 883.64 380.18 878.88C279.55 873.79 200.72 788.18 200.72 683.95V548.33H584.82L603.33 695.74L580.79 699.14L576.18 724.1Z" fill="currentColor"/>
+<path d="M498.21 650.55C510.034 650.55 519.62 640.964 519.62 629.14C519.62 617.316 510.034 607.73 498.21 607.73C486.386 607.73 476.8 617.316 476.8 629.14C476.8 640.964 486.386 650.55 498.21 650.55Z" fill="currentColor"/>
+<path d="M459.05 439.41C542.24 439.41 609.93 371.72 609.93 288.53H540.4C540.4 304.62 535.629 320.348 526.69 333.726C517.751 347.104 505.046 357.53 490.181 363.688C475.316 369.845 458.96 371.456 443.179 368.317C427.399 365.178 412.904 357.43 401.527 346.053C390.15 334.676 382.402 320.181 379.263 304.401C376.124 288.62 377.735 272.264 383.892 257.399C390.05 242.534 400.476 229.829 413.854 220.89C427.232 211.951 442.96 207.18 459.05 207.18V137.66C375.86 137.66 308.18 205.34 308.18 288.53C308.18 371.72 375.86 439.41 459.05 439.41Z" fill="currentColor"/>
+<path d="M459.05 288.54C542.24 288.54 609.93 220.85 609.93 137.66H540.4C540.373 159.226 531.794 179.902 516.543 195.15C501.292 210.399 480.616 218.976 459.05 219V288.54Z" fill="currentColor"/>
+<path d="M235.38 439.41C248.966 439.412 262.247 435.385 273.545 427.839C284.842 420.292 293.648 409.565 298.848 397.014C304.049 384.462 305.411 370.651 302.761 357.325C300.112 344 293.571 331.76 283.965 322.152C274.359 312.545 262.119 306.002 248.794 303.351C235.47 300.699 221.658 302.059 209.106 307.258C196.554 312.457 185.825 321.261 178.277 332.557C170.729 343.853 166.7 357.134 166.7 370.72C166.7 388.936 173.936 406.406 186.815 419.288C199.695 432.169 217.164 439.407 235.38 439.41Z" fill="currentColor"/>
+<path d="M166.7 288.25L304.07 212.93L166.7 137.96V288.25Z" fill="currentColor"/>
+</svg></a>
+ </div>
+ <form id="f">
+  <label>Repository: a public GitHub URL or a local folder
+   <input id="src" required placeholder="https://github.com/owner/repo  or  ~/code/my-repo" autocomplete="off" spellcheck="false"></label>
+  <label>As of (optional)<input id="asof" type="date"></label>
+  <button class="btn btn-primary" id="go" type="submit">Draw the shape</button>
+  <label>Previous runs<select id="runs"><option value="">Open a previous run</option></select></label>
+ </form>
+ <div id="status" role="status" aria-live="polite"></div>
+</header>
+
+<main class="wrap">
+ <section class="card">
+  <div id="stage"><div id="empty">Enter a repository and draw its shape. Hover a mark for details. Click the agent or a file to estimate the cost.</div></div>
+  <div id="baseline"><h2>Baseline</h2><div id="bstage"></div></div>
+ </section>
+ <aside class="card" id="side">
+  <span class="eyebrow">Startup load: read before any work</span>
+  <div class="big" id="load">–</div>
+  <div class="sub" id="meta"></div>
+  <div class="sub delta" id="delta"></div>
+  <h2>Risks</h2>
+  <ul class="risks" id="risks"><li class="sub">No run yet.</li></ul>
+  <div class="actions">
+   <button class="btn btn-dark" id="est" type="button" disabled>Estimate cost</button>
+   <button class="btn" id="pin" type="button" disabled>Pin as baseline</button>
+   <button class="btn" id="rep" type="button" disabled>Download report</button>
+   <button class="btn" id="dig" type="button" disabled>Download data</button>
+  </div>
+  <h2>How to read it</h2>
+  <div class="legend" id="legend"></div>
+ </aside>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div id="drawer" aria-hidden="true">
+ <div class="bar"><b>Confusion cost estimator</b><button class="btn" type="button" id="close">Close</button></div>
+ <iframe id="frame" title="Confusion cost estimator"></iframe>
+</div>
+
+<footer class="wrap">
+ <p>Shape of repos draws with The Shape of Clarity notation. It runs on your machine; nothing is uploaded. Code under Apache-2.0, notation under CC BY 4.0. The AMD symbol and logotype are not covered by these licences.</p>
+ <a href="https://www.alejandromarin.design" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design (opens in a new tab)"><svg class="logotype" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 1509 806" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M479.997 758.753C477.407 758.753 474.818 757.89 472.229 756.164C469.747 754.329 467.698 751.74 466.079 748.396C464.461 744.943 463.652 740.79 463.652 735.935C463.652 729.462 464.515 722.557 466.241 715.22C468.075 707.884 470.287 700.548 472.876 693.212C475.465 685.875 478.001 678.971 480.482 672.497C481.669 669.369 483.125 667.265 484.852 666.186C486.578 664.999 488.843 664.406 491.648 664.406C498.014 664.406 501.196 667.588 501.196 673.954C501.196 675.033 500.711 677.136 499.74 680.265C498.769 683.286 497.474 687.008 495.856 691.431C494.346 695.855 492.727 700.656 491.001 705.834C489.383 710.905 487.872 716.084 486.47 721.37C485.175 726.549 484.15 731.457 483.395 736.097C485.877 732.321 488.628 727.627 491.648 722.017C494.777 716.299 498.068 710.312 501.52 704.054C505.08 697.797 508.641 691.971 512.201 686.577C515.761 681.074 519.268 676.597 522.72 673.145C526.172 669.692 529.463 667.966 532.592 667.966C535.289 667.966 537.824 668.505 540.198 669.584C542.679 670.555 544.837 672.497 546.671 675.41C548.505 678.215 549.907 682.261 550.878 687.548C551.957 692.834 552.497 699.793 552.497 708.424C552.497 712.739 552.497 716.497 553.229 720.607C554.092 724.599 554.985 730.496 557.852 734.478C586.932 774.867 544.911 764.777 534.21 736.097C531.513 728.76 530.164 718.781 530.164 706.158C530.164 705.834 530.164 705.295 530.164 704.54C530.164 701.195 530.11 698.228 530.002 695.639C530.002 693.05 529.84 690.946 529.517 689.328C527.683 692.672 525.471 696.664 522.882 701.303C520.4 705.942 517.703 710.905 514.79 716.191C511.877 721.37 508.856 726.495 505.728 731.565C502.599 736.528 499.47 741.059 496.342 745.159C493.321 749.259 490.408 752.549 487.603 755.031C484.798 757.512 482.262 758.753 479.997 758.753Z" fill="currentColor"/>
+<path d="M377.128 805.36C369.036 805.36 362.887 804.767 358.679 803.58C354.579 802.393 351.774 800.829 350.264 798.887C348.754 797.053 347.998 795.165 347.998 793.223C347.998 790.526 348.861 788.314 350.588 786.588C352.422 784.862 354.795 783.998 357.708 783.998C359.65 783.998 362.455 784.268 366.123 784.808C369.791 785.347 373.46 785.617 377.128 785.617C387.916 785.617 396.817 783.027 403.83 777.849C410.842 772.778 416.345 765.064 420.336 754.707C424.328 744.242 427.079 731.08 428.59 715.221C421.146 727.412 412.892 737.176 403.83 744.512C394.875 751.848 385.543 755.516 375.833 755.516C364.397 755.516 358.679 749.906 358.679 738.686C358.679 733.292 360.136 727.628 363.049 721.694C365.961 715.76 369.845 709.88 374.7 704.054C379.555 698.228 384.896 692.726 390.722 687.548C396.547 682.261 402.373 677.622 408.199 673.63C414.133 669.638 419.635 666.51 424.706 664.244C429.777 661.87 433.876 660.684 437.005 660.684C439.486 660.684 441.644 661.115 443.478 661.978C445.42 662.841 446.931 664.568 448.009 667.157C449.088 669.638 449.628 673.307 449.628 678.161C449.628 691.647 449.142 704.702 448.171 717.324C447.2 729.839 445.312 741.437 442.507 752.118C439.702 762.799 435.602 772.131 430.208 780.114C424.922 788.098 417.963 794.302 409.332 798.725C400.701 803.148 389.966 805.36 377.128 805.36ZM379.393 735.449C379.393 736.205 379.717 736.582 380.364 736.582C382.522 736.582 385.435 735.449 389.103 733.184C392.771 730.81 396.709 727.681 400.917 723.798C405.232 719.806 409.44 715.382 413.54 710.527C417.639 705.565 421.253 700.44 424.382 695.154C427.619 689.867 429.938 684.743 431.341 679.78C425.731 683.016 419.905 686.792 413.863 691.108C407.929 695.315 402.319 699.847 397.033 704.702C391.854 709.556 387.593 714.627 384.248 719.914C381.012 725.092 379.393 730.271 379.393 735.449Z" fill="currentColor"/>
+<path d="M335.038 761.18C332.017 761.18 329.32 760.155 326.947 758.106C324.681 756.056 323.548 752.711 323.548 748.072C323.548 745.591 323.872 742.084 324.519 737.553C325.275 733.022 326.245 728.113 327.432 722.827C328.619 717.432 329.914 712.092 331.316 706.805C332.827 701.519 334.283 696.826 335.686 692.726C337.088 688.519 338.329 685.39 339.408 683.34C340.81 680.859 342.105 679.348 343.292 678.809C344.586 678.161 345.827 677.838 347.014 677.838C349.171 677.838 351.167 678.485 353.001 679.78C354.943 681.074 355.914 683.933 355.914 688.357C355.914 690.083 355.591 692.888 354.943 696.772C354.296 700.548 353.487 704.971 352.516 710.042C351.545 715.113 350.466 720.345 349.279 725.739C348.2 731.134 347.122 736.258 346.043 741.113C345.072 745.86 344.263 749.852 343.615 753.089C343.076 755.786 341.943 757.782 340.217 759.077C338.599 760.479 336.872 761.18 335.038 761.18ZM353.649 661.817C350.089 661.817 346.798 660.792 343.777 658.742C340.756 656.584 339.246 653.293 339.246 648.87C339.246 645.202 340.163 642.235 341.997 639.969C343.831 637.704 345.989 636.086 348.47 635.115C351.059 634.036 353.325 633.496 355.267 633.496C357.209 633.496 359.367 633.928 361.74 634.791C364.114 635.546 366.164 637.003 367.89 639.16C369.724 641.21 370.641 644.177 370.641 648.061C370.641 650.65 369.724 653.024 367.89 655.181C366.056 657.231 363.79 658.85 361.093 660.036C358.504 661.223 356.022 661.817 353.649 661.817Z" fill="currentColor"/>
+<path d="M265.619 767.006C260.98 767.006 257.69 766.359 255.748 765.064C253.914 763.77 252.997 761.882 252.997 759.4C252.997 757.242 253.752 755.408 255.262 753.898C256.773 752.28 260.117 750.661 265.296 749.043C271.337 747.209 277.055 745.105 282.45 742.732C287.952 740.25 292.429 737.553 295.882 734.64C299.442 731.727 301.222 728.652 301.222 725.416C301.222 723.258 300.467 721.694 298.956 720.723C297.554 719.752 295.882 719.266 293.94 719.266C292.321 719.266 289.948 719.536 286.819 720.075C283.798 720.507 280.454 721.1 276.786 721.855C273.118 722.503 269.557 723.096 266.105 723.636C262.76 724.067 259.901 724.283 257.528 724.283C251.918 724.283 247.764 723.042 245.067 720.561C242.37 717.972 241.021 714.681 241.021 710.689C241.021 708.531 242.154 705.565 244.42 701.789C246.685 698.013 249.706 693.859 253.482 689.328C257.258 684.796 261.466 680.265 266.105 675.734C270.744 671.203 275.437 667.049 280.184 663.273C285.039 659.389 289.624 656.314 293.94 654.049C298.255 651.675 301.923 650.488 304.944 650.488C308.397 650.488 311.148 651.567 313.198 653.725C315.355 655.883 316.434 658.796 316.434 662.464C316.434 664.19 316.272 666.078 315.949 668.128C315.625 670.07 314.816 671.85 313.521 673.468C312.227 674.979 310.231 676.058 307.533 676.705C304.836 677.352 301.168 677.244 296.529 676.381C292.861 679.078 289.031 682.045 285.039 685.282C281.155 688.411 277.487 691.701 274.035 695.153C270.582 698.498 267.723 701.789 265.458 705.025C269.449 703.731 273.981 702.706 279.051 701.95C284.122 701.087 289.247 700.656 294.425 700.656C300.683 700.656 305.753 701.789 309.637 704.054C313.629 706.212 316.542 709.125 318.376 712.793C320.318 716.461 321.289 720.507 321.289 724.93C321.289 729.893 319.671 734.856 316.434 739.819C313.198 744.781 308.882 749.313 303.488 753.412C298.093 757.512 292.106 760.803 285.525 763.284C278.943 765.765 272.308 767.006 265.619 767.006Z" fill="currentColor"/>
+<path d="M186.427 764.255C179.738 764.255 174.344 761.936 170.244 757.296C166.145 752.549 164.095 744.943 164.095 734.478C164.095 727.789 164.85 721.1 166.36 714.411C167.979 707.615 170.19 701.195 172.995 695.154C175.908 689.004 179.253 683.556 183.029 678.809C186.913 674.062 191.174 670.34 195.813 667.642C200.453 664.837 205.254 663.435 210.216 663.435C218.632 663.435 225.213 665.7 229.96 670.232C234.707 674.763 237.08 680.535 237.08 687.548C237.08 692.942 235.57 697.851 232.549 702.274C229.636 706.59 225.644 710.474 220.574 713.926C215.503 717.378 209.839 720.507 203.581 723.312C197.324 726.117 190.905 728.652 184.324 730.918C183.784 734.802 183.514 738.254 183.514 741.275C183.514 743.109 184.539 744.026 186.589 744.026C191.444 744.026 196.623 743.271 202.125 741.761C207.735 740.142 213.399 738.093 219.117 735.611C224.835 733.022 230.337 730.379 235.624 727.681C240.91 724.876 245.711 722.233 250.027 719.752C254.45 717.163 258.064 715.113 260.869 713.602C263.782 711.984 265.67 711.175 266.533 711.175C268.907 711.175 270.633 711.876 271.712 713.279C272.791 714.681 273.33 716.192 273.33 717.81C273.33 718.565 271.874 720.237 268.961 722.827C266.156 725.416 262.272 728.491 257.309 732.051C252.454 735.503 246.952 739.117 240.802 742.894C234.761 746.562 228.449 750.068 221.868 753.412C215.395 756.649 209.084 759.238 202.934 761.18C196.892 763.23 191.39 764.255 186.427 764.255ZM187.075 716.515C191.498 713.926 195.867 711.229 200.183 708.424C204.606 705.511 208.274 702.274 211.187 698.714C214.1 695.046 215.557 690.784 215.557 685.929C215.557 684.527 215.179 683.61 214.424 683.178C213.669 682.639 212.59 682.369 211.187 682.369C207.411 682.369 203.959 684.041 200.83 687.386C197.809 690.73 195.112 695.046 192.739 700.332C190.473 705.511 188.585 710.905 187.075 716.515Z" fill="currentColor"/>
+<path d="M70.9095 768.624C67.7807 768.624 65.2993 767.761 63.4653 766.035C61.7391 764.417 60.876 762.097 60.876 759.077C60.876 756.271 61.6312 753.898 63.1416 751.956C64.652 749.906 67.565 747.964 71.8804 746.13C72.2041 746.022 72.5278 745.914 72.8514 745.806C70.1542 745.267 68.2662 743.757 67.1874 741.275C66.2164 738.794 65.7309 735.935 65.7309 732.698C65.7309 730.864 66.0545 727.897 66.7019 723.798C67.3492 719.698 68.1583 715.005 69.1293 709.718C70.1003 704.432 71.1252 699.199 72.2041 694.021C73.283 688.734 74.2 684.095 74.9552 680.103C77.0051 670.933 79.6483 662.841 82.8849 655.829C86.1215 648.816 90.4909 643.368 95.9931 639.484C101.495 635.492 108.562 633.496 117.193 633.496C123.774 633.496 130.247 634.899 136.613 637.704C143.086 640.401 148.966 644.231 154.252 649.194C159.539 654.157 163.746 659.982 166.875 666.671C170.111 673.36 171.73 680.697 171.73 688.68C171.73 697.743 168.169 706.859 161.049 716.03C153.928 725.2 143.949 733.993 131.11 742.408C118.38 750.715 103.491 758.213 86.4452 764.902C83.6401 765.981 81.1048 766.844 78.8391 767.492C76.6814 768.247 74.0382 768.624 70.9095 768.624ZM84.8269 741.113C100.47 734.856 113.093 728.868 122.695 723.15C132.297 717.432 139.256 711.391 143.571 705.025C147.995 698.66 150.206 691.431 150.206 683.34C150.206 678.809 148.696 674.493 145.675 670.394C142.654 666.294 138.77 663.003 134.023 660.522C129.276 657.933 124.26 656.638 118.973 656.638C113.255 656.638 108.67 658.958 105.217 663.597C101.765 668.128 99.014 675.896 96.9641 686.9C95.9931 691.324 94.9682 696.125 93.8894 701.303C92.9184 706.374 91.9474 711.283 90.9764 716.03C90.1133 720.669 89.3581 724.553 88.7108 727.681C88.1714 730.81 87.8477 732.644 87.7398 733.184C87.2004 736.42 86.2294 739.064 84.8269 741.113Z" fill="currentColor"/>
+<path d="M24.6906 762.96C21.3461 762.96 18.2174 761.936 15.3045 759.886C12.3915 757.836 10.9351 754.491 10.9351 749.852C10.9351 746.292 11.8521 743.433 13.6862 741.275C15.5202 739.01 17.624 737.337 19.9976 736.258C22.479 735.18 24.5827 734.64 26.3089 734.64C28.143 734.64 30.1929 735.072 32.4585 735.935C34.832 736.69 36.8818 738.146 38.608 740.304C40.3342 742.354 41.1973 745.321 41.1973 749.205C41.1973 752.981 39.579 756.218 36.3424 758.915C33.2137 761.612 29.3298 762.96 24.6906 762.96Z" fill="currentColor"/>
+<path d="M831.894 360.188C883.564 360.188 894.661 402.842 894.661 441.334V546.062H846.806V435.786C846.806 415.673 832.934 403.189 816.636 403.189C796.869 403.189 784.385 417.753 784.385 437.173V546.062H736.53V364.696H783.345V385.85C790.974 373.366 808.313 360.188 831.894 360.188Z" fill="currentColor"/>
+<path d="M650.851 546.062V364.696H698.706V546.062H650.851ZM646.689 321.002C646.689 305.397 658.827 293.606 674.432 293.606C690.384 293.606 702.521 305.397 702.521 321.002C702.521 336.607 690.384 348.397 674.432 348.397C658.827 348.397 646.689 336.607 646.689 321.002Z" fill="currentColor"/>
+<path d="M622.64 360.188V408.737C586.922 408.737 573.744 430.931 573.744 466.996V546.062H525.889V364.696H572.704V391.051C580.68 373.019 598.712 360.188 622.64 360.188Z" fill="currentColor"/>
+<path d="M332.952 489.883C332.952 454.165 361.041 429.891 403.348 429.891C421.727 429.891 435.945 435.439 442.534 439.947V428.157C442.534 412.205 430.744 401.455 409.59 401.455C391.558 401.455 374.912 407.35 361.388 414.285L343.355 381.688C359.654 370.591 387.049 360.188 414.792 360.188C473.051 360.188 490.39 390.704 490.39 431.278V546.062H448.083L444.962 534.271C435.599 544.328 421.727 550.57 400.921 550.57C364.162 550.57 332.952 528.029 332.952 489.883ZM380.807 488.496C380.807 503.408 394.332 513.464 412.364 513.464C430.397 513.464 443.574 503.755 443.574 488.496C443.574 472.544 430.397 463.181 412.018 463.181C393.638 463.181 380.807 473.585 380.807 488.496Z" fill="currentColor"/>
+<path d="M99.41 303.316L168.766 468.73L238.468 303.316H301.582V546.062H254.767V372.672L191.653 525.602H146.225L83.1113 372.672V546.062H36.2961V303.316H99.41Z" fill="currentColor"/>
+<path d="M1506.87 423.533H954.336V469.77H1506.87V423.533Z" fill="currentColor"/>
+<path d="M1313.09 162.293C1313.09 107.155 1355.4 66.5816 1410.54 66.5816C1466.02 66.5816 1508.33 107.502 1508.33 162.293C1508.33 217.084 1467.41 256.963 1410.54 256.963C1354.01 256.963 1313.09 217.084 1313.09 162.293ZM1360.95 162.293C1360.95 193.156 1382.1 214.656 1410.54 214.656C1439.32 214.656 1460.47 193.156 1460.47 162.293C1460.47 131.429 1439.32 108.889 1410.54 108.889C1381.75 108.889 1360.95 131.083 1360.95 162.293Z" fill="currentColor"/>
+<path d="M1298.32 66.5816V115.131C1262.6 115.131 1249.43 137.325 1249.43 173.39V252.455H1201.57V71.0898H1248.39V97.445C1256.36 79.4125 1274.39 66.5816 1298.32 66.5816Z" fill="currentColor"/>
+<path d="M1164.08 1.73389V252.455H1119V233.729C1114.14 239.624 1096.11 256.963 1065.25 256.963C1013.23 256.963 976.471 217.777 976.471 161.946C976.471 105.768 1010.46 66.5816 1062.47 66.5816C1093.68 66.5816 1111.71 83.9206 1116.22 90.1626V1.73389H1164.08ZM1117.61 162.293C1117.61 128.308 1097.5 108.889 1071.14 108.889C1043.4 108.889 1024.67 130.736 1024.67 162.293C1024.67 194.543 1044.09 214.656 1071.14 214.656C1100.27 214.656 1117.61 191.075 1117.61 162.293Z" fill="currentColor"/>
+<path d="M887.844 66.5816C939.514 66.5816 950.611 109.235 950.611 147.728V252.455H902.755V142.179C902.755 122.066 888.884 109.582 872.585 109.582C852.819 109.582 840.335 124.147 840.335 143.567V252.455H792.479V71.0898H839.295V92.2433C846.924 79.7592 864.263 66.5816 887.844 66.5816Z" fill="currentColor"/>
+<path d="M599.543 196.277C599.543 160.559 627.632 136.284 669.939 136.284C688.318 136.284 702.536 141.833 709.125 146.341V134.55C709.125 118.599 697.335 107.848 676.181 107.848C658.149 107.848 641.503 113.744 627.979 120.679L609.946 88.0819C626.245 76.985 653.641 66.5816 681.383 66.5816C739.642 66.5816 756.981 97.0982 756.981 137.671V252.455H714.674L711.553 240.665C702.19 250.721 688.318 256.963 667.512 256.963C630.753 256.963 599.543 234.423 599.543 196.277ZM647.398 194.89C647.398 209.801 660.923 219.858 678.955 219.858C696.988 219.858 710.166 210.148 710.166 194.89C710.166 178.938 696.988 169.575 678.609 169.575C660.229 169.575 647.398 179.978 647.398 194.89Z" fill="currentColor"/>
+<path d="M524.268 252.802V71.0897H572.123V254.883C572.123 302.738 541.954 318.69 502.768 318.69C497.219 318.69 490.977 317.997 490.977 317.997V277.423C490.977 277.423 495.832 278.117 499.3 278.117C516.639 278.117 524.268 269.101 524.268 252.802ZM520.107 27.3956C520.107 11.7905 532.244 0 547.849 0C563.801 0 575.938 11.7905 575.938 27.3956C575.938 43.0006 563.801 54.7911 547.849 54.7911C532.244 54.7911 520.107 43.0006 520.107 27.3956Z" fill="currentColor"/>
+<path d="M320.849 162.293C320.849 107.502 357.955 66.5816 409.625 66.5816C465.803 66.5816 497.707 104.034 497.707 163.333C497.707 166.801 497.706 170.269 497.36 173.736H369.745C370.785 198.011 390.205 215.35 416.907 215.35C441.528 215.35 455.746 200.785 460.948 193.156L492.505 217.084C485.569 229.915 461.295 256.963 416.213 256.963C357.955 256.963 320.849 216.737 320.849 162.293ZM371.132 142.526H449.157C448.117 120.332 432.165 105.768 410.318 105.768C387.778 105.768 373.213 121.72 371.132 142.526Z" fill="currentColor"/>
+<path d="M244.88 252.455V1.73389H292.736V252.455H244.88Z" fill="currentColor"/>
+<path d="M152.93 190.035H70.3962L49.2426 252.455H0L86.0012 9.70984H137.325L223.326 252.455H174.083L152.93 190.035ZM140.099 149.462L111.663 62.0735L83.5738 149.462H140.099Z" fill="currentColor"/>
+</svg></a>
+</footer>
+
+<script>
+{
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const SEV = {high: "#d9412e", medium: "#e6835e", low: "#a19ea8"};
+const SEVHEX = {high: "#d9412e", medium: "#e6835e", low: "#a19ea8"};
+const fmt = n => n >= 1000 ? Math.round(n / 1000).toLocaleString("en-US") + "k" : String(n);
+let current = null, baseline = null;
+
+// Glyph polygons from The Shape of Clarity (agent). Coordinates in glyph units.
+const AGENT = [
+ ["1.1,-39.3 -7.6,-19.3 1.1,-23.7", 0.24, "#000"], ["30.3,3.7 1.1,-39.3 1.1,-23.7", 0.07, "#fff"],
+ ["-7.6,-19.3 -44.3,-13.1 1.1,-23.7", 0.12, "#fff"], ["-44.3,-13.1 30.3,3.7 1.1,-23.7", 0.24, "#000"]];
+
+const P = (u, v) => [41.57 * (u + v), 24 * (u - v)];
+function el(name, attrs, parent) {
+ const e = document.createElementNS(NS, name);
+ for (const k in attrs) e.setAttribute(k, attrs[k]);
+ if (parent) parent.appendChild(e);
+ return e;
+}
+function rect(u, v, w, d) { return [P(u - w / 2, v - d / 2), P(u - w / 2, v + d / 2), P(u + w / 2, v + d / 2), P(u + w / 2, v - d / 2)].map(p => p.join(",")).join(" "); }
+
+function agentGlyph(g, x, y, s, color) {
+ const a = el("g", {transform: `translate(${x} ${y}) scale(${s})`}, g);
+ el("polygon", {points: "26.7,23.6 -2.5,-19.4 -5.2,11.6 -11.5,2.4 -47.9,6.8", fill: "#000", opacity: ".12"}, a);
+ for (const [pts, op, tint] of AGENT) {
+  el("polygon", {points: pts, fill: color, stroke: color, "stroke-width": ".6", "stroke-linejoin": "round", class: "shape"}, a);
+  el("polygon", {points: pts, fill: tint, "fill-opacity": op}, a);
+ }
+ return a;
+}
+
+function label(g, x, y, text, size = 11, weight = 400, fill = "#3a3a46") {
+ const t = el("text", {x, y, "font-size": size, "font-weight": weight, fill, "text-anchor": "middle", "font-family": "Inter,system-ui,sans-serif"}, g);
+ t.textContent = text.length > 34 ? text.slice(0, 33) + "…" : text;
+ return t;
+}
+
+function render(scene, digest, host, small) {
+ host.textContent = "";
+ const svg = el("svg", {role: "img", "aria-label": scene.title});
+ host.appendChild(svg);
+ const defs = el("defs", {}, svg);
+ const mk = el("marker", {id: (small ? "b" : "m") + "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"}, defs);
+ el("path", {d: "M0,1 L9,5 L0,9", fill: "none", stroke: "#A9A8B0", "stroke-width": 1.6}, mk);
+ const tips = [];
+ const all = [...scene.nodes, ...scene.actors, ...scene.teams, ...scene.clusters];
+ const pos = Object.fromEntries(all.map(n => [n.id, n]));
+ const us = all.map(n => n.u), vs = all.map(n => n.v);
+ const u0 = Math.min(...us) - 1.4, u1 = Math.max(...us) + 1.4, v0 = Math.min(...vs) - 1.2, v1 = Math.max(...vs) + 1.2;
+
+ // ground (environment) and bands
+ el("polygon", {points: [P(u0, v0), P(u0, v1), P(u1, v1), P(u1, v0)].map(p => p.join(",")).join(" "), fill: "#efede6", stroke: "#dedbd1", "stroke-width": 1.5}, svg);
+
+ // risks under everything
+ for (const r of scene.risks) {
+  const g = el("g", {class: "hit"}, svg);
+  el("polygon", {points: rect(r.u, r.v, r.w + 0.4, r.d + 0.4), fill: SEVHEX[r.severity], "fill-opacity": .16, stroke: SEVHEX[r.severity], "stroke-dasharray": "6 4", "stroke-width": 1.5}, g);
+  const [x, y] = P(r.u - (r.w + 0.4) / 2, r.v + (r.d + 0.4) / 2);
+  if (!small) label(g, x + 34, y - 6, r.label, 11, 600, SEVHEX[r.severity]);
+  tips.push([g, {title: r.label + " · " + r.severity, lines: [r.note, "A sign to check, not a verdict."]}]);
+ }
+
+ // arrows
+ for (const a of scene.arrows) {
+  const A = pos[a.from], B = pos[a.to];
+  if (!A || !B) continue;
+  let [x1, y1] = P(A.u, A.v), [x2, y2] = P(B.u, B.v);
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, cut = 26;
+  x1 += dx / L * cut; y1 += dy / L * cut; x2 -= dx / L * cut; y2 -= dy / L * cut;
+  const b = a.bend ?? 0.15, cx = (x1 + x2) / 2 - dy * b, cy = (y1 + y2) / 2 + dx * b;
+  const p = el("path", {d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, fill: "none", stroke: "#A9A8B0", "stroke-width": 1.4 * (a.weight || 1), "stroke-linecap": "round", "marker-end": `url(#${small ? "b" : "m"}arr)`}, svg);
+  if (a.dashed) p.setAttribute("stroke-dasharray", "5 5");
+  if (a.label && !small) label(svg, cx, cy - 4, a.label, 10, 400, "#56544d");
+ }
+
+ // nodes (interfaces)
+ for (const n of scene.nodes) {
+  const g = el("g", {class: "hit"}, svg), r = 0.35 + n.size * 0.75, m = n.meta || {};
+  const soft = m.kind && m.kind !== "load" && m.kind !== "code" && m.kind !== "content";
+  el("polygon", {points: rect(n.u + 0.08, n.v - 0.08, r, r), fill: "#000", "fill-opacity": .12}, g);
+  el("polygon", {points: rect(n.u, n.v, r, r), fill: "#c0e1e0", "fill-opacity": soft ? .45 : .86, stroke: "#85c8cb", "stroke-width": soft ? 1.5 : 3, class: "shape"}, g);
+  const [x, y] = P(n.u, n.v);
+  if (!small) label(g, x, y + 24 * r * 0.5 + 16, n.label);
+  tips.push([g, nodeTip(n, digest)]);
+  if (m.kind === "load" || m.kind === "referenced") g.addEventListener("click", () => openEstimator());
+ }
+ for (const c of scene.clusters) {
+  const g = el("g", {class: "hit"}, svg), [cx, cy] = P(c.u, c.v);
+  for (let i = 0; i < c.items; i++) {
+   const t = 2 * Math.PI * i / c.items;
+   el("circle", {cx: cx + Math.cos(t) * 30 * c.r * 1.6, cy: cy + Math.sin(t) * 18 * c.r * 1.6, r: 3.2, fill: "#85c8cb", class: "shape"}, g);
+  }
+  if (!small) label(g, cx, cy + 40, `${c.meta?.jobs ?? c.items} checks`);
+  tips.push([g, {title: "Automated checks", lines: [`${c.meta?.jobs} jobs in ${c.meta?.workflows} workflow file(s).`, c.meta?.role]}]);
+ }
+ for (const t of scene.teams) {
+  const g = el("g", {class: "hit"}, svg), [x, y] = P(t.u, t.v);
+  for (let i = 0; i < Math.min(t.members, 6); i++) agentGlyph(g, x - 30 + (i % 3) * 30, y - 10 + Math.floor(i / 3) * 18, 0.32, "#3a3a46");
+  if (!small) label(g, x, y + 34, t.label);
+  tips.push([g, {title: t.label, lines: [t.meta?.role]}]);
+ }
+ for (const a of scene.actors) {
+  const g = el("g", {class: "hit"}, svg), [x, y] = P(a.u, a.v);
+  agentGlyph(g, x, y, 0.6, a.role === "actor" ? "#e6835e" : "#3a3a46");
+  if (!small) label(g, x, y + 34, a.label, 12, 600);
+  tips.push([g, a.role === "actor"
+   ? {title: "Coding agent", lines: [`Reads ${fmt(digest.load.tokens)} tokens before any work, every session.`, "Click to estimate what that costs."]}
+   : {title: "Maintainer", lines: [a.meta?.role]}]);
+  if (a.role === "actor") g.addEventListener("click", () => openEstimator());
+ }
+
+ const bb = svg.getBBox();
+ svg.setAttribute("viewBox", `${bb.x - 20} ${bb.y - 20} ${bb.width + 40} ${bb.height + 40}`);
+ for (const [g, tip] of tips) bindTip(g, tip);
+ return svg;
+}
+
+function nodeTip(n, d) {
+ const m = n.meta || {}, lines = [m.role];
+ if (m.tokens != null) lines.push(`${m.tokens.toLocaleString("en-US")} tokens` + (m.share != null ? ` · ${Math.round(m.share * 100)}% of the startup load` : ""));
+ if (m.files != null) lines.push(`${m.files.toLocaleString("en-US")} files`);
+ if (m.commits_behind != null) lines.push(`Last changed in commit ${m.last_commit}; ${m.commits_behind} code commits since.`);
+ if (m.mandatory?.length) lines.push("Tells the agent to read: " + m.mandatory.slice(0, 4).join(", "));
+ if (m.imports?.length) lines.push("Imports: " + m.imports.join(", "));
+ if (m.broken?.length) lines.push("Points to missing paths: " + m.broken.slice(0, 3).join(", "));
+ return {title: m.path || n.label, lines};
+}
+
+function bindTip(g, tip) {
+ const box = $("tip");
+ g.addEventListener("mousemove", e => {
+  box.textContent = "";
+  const b = document.createElement("b"); b.textContent = tip.title; box.appendChild(b);
+  for (const l of tip.lines.filter(Boolean)) { const s = document.createElement("div"); s.className = "r"; s.textContent = l; box.appendChild(s); }
+  box.style.display = "block";
+  const w = box.offsetWidth, h = box.offsetHeight;
+  box.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px";
+  box.style.top = Math.min(e.clientY + 14, innerHeight - h - 8) + "px";
+ });
+ g.addEventListener("mouseleave", () => box.style.display = "none");
+}
+
+function legend() {
+ const L = $("legend"); L.textContent = "";
+ const rows = [
+  ["interface", "A file or a group of files. Area grows with the reading it takes. Solid: read at every start. Pale: read on demand."],
+  ["agent-o", "The coding agent (orange). Thick arrows show what it must read before it starts."],
+  ["agent", "People: the maintainer and the contributors."],
+  ["dots", "Automated checks that run on each change."],
+  ["risk", "A risk: red is high, coral is medium. Hover it to read why. A sign to check, not a verdict."]];
+ for (const [k, text] of rows) {
+  const s = el("svg", {viewBox: "-60 -45 120 90", width: 28, height: 22});
+  if (k === "interface") el("polygon", {points: "-50,0 0,-29 50,0 0,29", fill: "#c0e1e0", stroke: "#85c8cb", "stroke-width": 5}, s);
+  if (k === "agent-o") agentGlyph(s, 6, 6, 1, "#e6835e");
+  if (k === "agent") agentGlyph(s, 6, 6, 1, "#3a3a46");
+  if (k === "dots") for (let i = 0; i < 6; i++) el("circle", {cx: Math.cos(i) * 34, cy: Math.sin(i) * 22, r: 8, fill: "#85c8cb"}, s);
+  if (k === "risk") el("polygon", {points: "-50,0 0,-29 50,0 0,29", fill: "#d9412e", "fill-opacity": .2, stroke: "#d9412e", "stroke-dasharray": "10 8", "stroke-width": 4}, s);
+  const t = document.createElement("span"); t.textContent = text;
+  L.append(s, t);
+ }
+}
+
+async function api(path, opts = {}) {
+ const r = await fetch(path, {...opts, headers: {"X-Requested-By": "shape-of-repos", "Content-Type": "application/json"}});
+ const j = await r.json().catch(() => ({error: "Bad response"}));
+ if (!r.ok) throw new Error(j.error || r.statusText);
+ return j;
+}
+
+function show(run) {
+ current = run;
+ const d = run.digest;
+ render(run.scene, d, $("stage"), false);
+ $("load").textContent = d.load.tokens.toLocaleString("en-US") + " tokens";
+ $("meta").textContent = `${d.repo} · commit ${d.sha.slice(0, 7)} · ${d.commit_date || ""}${d.as_of ? " · as of " + d.as_of : ""}`;
+ const ul = $("risks"); ul.textContent = "";
+ if (!d.risks.length) { const li = document.createElement("li"); li.className = "sub"; li.textContent = "No risk found by the v0 rules."; ul.appendChild(li); }
+ for (const r of d.risks) {
+  const li = document.createElement("li"), s = document.createElement("span");
+  s.className = "chip"; const dot = document.createElement("i"); dot.style.background = SEV[r.severity]; s.append(dot, r.severity);
+  li.append(s, document.createTextNode(r.id + ": " + r.note)); ul.appendChild(li);
+ }
+ for (const id of ["est", "pin", "rep", "dig"]) $(id).disabled = false;
+ updateDelta();
+}
+
+function updateDelta() {
+ if (!baseline || !current) { $("delta").textContent = ""; return; }
+ const a = baseline.digest.load.tokens, b = current.digest.load.tokens;
+ const pct = a ? Math.round((b - a) / a * 100) : 0;
+ $("delta").textContent = `vs baseline (${baseline.digest.sha.slice(0, 7)}): ${a.toLocaleString("en-US")} → ${b.toLocaleString("en-US")} tokens (${pct > 0 ? "+" : ""}${pct}%)`;
+}
+
+async function refreshRuns() {
+ try {
+  const runs = await api("/api/runs"), sel = $("runs");
+  sel.length = 1;
+  for (const r of runs) {
+   const o = document.createElement("option");
+   o.value = r.file;
+   o.textContent = `${r.private ? "(private) " : ""}${r.repo} @ ${r.sha.slice(0, 7)}${r.as_of ? " (as of " + r.as_of + ")" : ""} · ${fmt(r.load)} tokens`;
+   sel.appendChild(o);
+  }
+ } catch (e) { /* server not ready: ignore */ }
+}
+
+function status(msg, err) { $("status").textContent = msg; $("status").className = err ? "err" : ""; }
+
+$("f").addEventListener("submit", async e => {
+ e.preventDefault();
+ const src = $("src").value.trim(), as_of = $("asof").value || null;
+ if (!src) return;
+ try { localStorage.setItem("sor.src", src); } catch (_) {}
+ $("go").disabled = true; status("Reading the repository… a first clone of a large repo can take a minute.");
+ try { show(await api("/api/run", {method: "POST", body: JSON.stringify({src, as_of})})); status("Done. Hover the marks for details."); refreshRuns(); }
+ catch (err) { status(err.message, true); }
+ finally { $("go").disabled = false; }
+});
+$("runs").addEventListener("change", async e => {
+ if (!e.target.value) return;
+ try { show(await api("/api/run?file=" + encodeURIComponent(e.target.value))); status(""); } catch (err) { status(err.message, true); }
+});
+$("pin").addEventListener("click", () => {
+ baseline = current; $("baseline").style.display = "block";
+ render(baseline.scene, baseline.digest, $("bstage"), true); updateDelta();
+ status("Pinned. Now draw another version (for example with an earlier As of date) to compare.");
+});
+
+function openEstimator() {
+ if (!current) return;
+ const d = current.digest;
+ $("frame").src = "/estimator/?load=" + d.load.tokens;  // team size is the buyer's answer, not the contributor count
+ $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+}
+$("est").addEventListener("click", openEstimator);
+$("close").addEventListener("click", () => { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); });
+addEventListener("keydown", e => { if (e.key === "Escape") $("close").click(); });
+
+function download(name, text, type) {
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(new Blob([text], {type}));
+ a.download = name; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const base = () => current.digest.repo.replace(/^https?:\/\/github.com\//, "").replace(/\W+/g, "_") + "@" + current.digest.sha.slice(0, 7);
+
+$("dig").addEventListener("click", () => download(base() + ".json", JSON.stringify(current.digest, null, 1), "application/json"));
+$("rep").addEventListener("click", () => {
+ const d = current.digest, svg = new XMLSerializer().serializeToString($("stage").querySelector("svg"));
+ let est = "";
+ try { const f = $("frame").contentWindow; if (f && f.estimatorSummary) est = f.estimatorSummary(); } catch (_) {}
+ const rows = Object.entries(d.classes).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.files}</td><td>${v.tokens.toLocaleString("en-US")}</td></tr>`).join("");
+ const risks = d.risks.length ? d.risks.map(r => `<li><b>${esc(r.id)}</b> (${esc(r.severity)}): ${esc(r.note)}</li>`).join("") : "<li>No risk found by the v0 rules.</li>";
+ const load = d.load.files.map(f => `<li>${esc(f.path)}: ${f.tokens.toLocaleString("en-US")} tokens</li>`).join("") || "<li>None</li>";
+ const cmp = baseline ? `<p>Baseline: commit ${esc(baseline.digest.sha.slice(0, 7))}, ${baseline.digest.load.tokens.toLocaleString("en-US")} tokens at startup.</p>` : "";
+ const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shape of the repo · ${esc(d.repo)}</title>
+<style>body{font:16px/1.5 Inter,system-ui,sans-serif;color:#3a3a46;background:#f8f7f2;max-width:900px;margin:32px auto;padding:0 16px}svg{width:100%;height:auto;border-radius:14px}table{border-collapse:collapse}td,th{padding:4px 14px 4px 0;border-bottom:1px solid #ddd;text-align:left}td:nth-child(n+2){text-align:right}.m{color:#6b6b76;font-size:13px}pre{white-space:pre-wrap;background:#f4f4f1;padding:12px;border-radius:6px}</style></head><body>
+<h1>The shape of the repo</h1><p class="m">${esc(d.repo)} · commit ${esc(d.sha)} · ${esc(d.commit_date || "")}${d.as_of ? " · as of " + esc(d.as_of) : ""} · generated ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC by ${esc(d.tool || "shape-of-repos")}</p>
+${svg}
+<h2>Startup load: ${d.load.tokens.toLocaleString("en-US")} tokens</h2>${cmp}<ul>${load}</ul>
+<h2>Risks</h2><ul>${risks}</ul>
+<h2>What the repo holds (tokens are estimated at 4 characters each)</h2><table><tr><th>Class</th><th>Files</th><th>Tokens</th></tr>${rows}</table>
+${est ? `<h2>Cost estimate (hypothesis)</h2><pre>${esc(est)}</pre>` : ""}
+${document.querySelector(".logotype").outerHTML.replace('class="logotype"','style="width:160px;height:auto;color:#3a3a46"')}
+<p class="m">Risks are signs to check, not verdicts. Dollar figures are estimates until measured.<br>Made with Shape of repos (Apache-2.0) · The Shape of Clarity notation (CC BY 4.0) · Alejandro Marin · https://www.alejandromarin.design</p>
+<script type="application/json" id="digest">${JSON.stringify(d).replace(/</g, "\\u003c")}<\/script></body></html>`;
+ download("shape-of-the-repo_" + base() + ".html", html, "text/html");
+});
+
+legend();
+refreshRuns();
+try { const s = localStorage.getItem("sor.src"); if (s) $("src").value = s; } catch (_) {}
+}
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ Token estimate: `bytes / 4`. This is approximate. Replace it with a tokenizer co
 ## 3. Pipeline
 
 ```
-repo URL ─▶ extract.py ─▶ digest.json ─▶ to_scene.py ─▶ scene.json ─▶ render (Shape of Shapes now, SVG later)
+repo URL or path (+ as-of date) ─▶ extract.py ─▶ digest.json ─▶ to_scene.py ─▶ scene.json ─▶ render (app/ SVG, or Shape of Shapes)
              (no LLM)       (~1–2k tok)    (rules §5–6)                  ▲
                                            judge.md (LLM, optional) ─────┘  adds `unverified` items only
 ```
@@ -54,7 +54,8 @@ Context files: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.windsurf
 |---|---|---|
 | Root context file | node, band TRUTH | 1 node per file |
 | Mandatory read or `@import` | node, band TRUTH | 1 node per file |
-| Other docs | node, band TRUTH | 1 aggregate node |
+| Doc linked from root instructions | node, band TRUTH, pale | up to 4 largest, dashed arrow |
+| Other docs | node, band TRUTH, pale | 1 aggregate node |
 | Content / data | node, band DATA | 1 aggregate node |
 | Code | node, band BUILD | 1 aggregate node |
 | CI jobs | cluster, band BUILD | `items = jobs` |

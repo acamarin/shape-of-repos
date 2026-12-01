@@ -9,15 +9,35 @@
    "v": 1.6,
    "size": 0.32,
    "label": "AGENTS.md \u00b7 2k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "load",
+    "path": "AGENTS.md",
+    "tokens": 2243,
+    "share": 1.0,
+    "role": "Read at the start of every session",
+    "refs": 11,
+    "broken": [],
+    "commits_behind": 11,
+    "last_commit": "16e9049ea8",
+    "imports": [],
+    "mandatory": []
+   }
   },
   {
    "id": "t1",
    "u": 9.0,
    "v": 2.4,
    "size": 0.75,
-   "label": "docs \u00b7 997k",
-   "labelSize": 1.2
+   "label": "other docs \u00b7 997k",
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "aggregate",
+    "path": "other docs",
+    "tokens": 996873,
+    "share": null,
+    "role": "All other documentation, read on demand"
+   }
   },
   {
    "id": "code",
@@ -25,7 +45,13 @@
    "v": 5.0,
    "size": 1.0,
    "label": "code \u00b7 2367k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "code",
+    "tokens": 2366671,
+    "files": 5248,
+    "role": "Source code. Agents read parts of it, task by task"
+   }
   },
   {
    "id": "content",
@@ -33,7 +59,13 @@
    "v": 8.4,
    "size": 0.48,
    "label": "content/data \u00b7 152k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "content",
+    "tokens": 151782,
+    "files": 1193,
+    "role": "Content and data files"
+   }
   }
  ],
  "actors": [
@@ -45,7 +77,12 @@
    "role": "actor",
    "size": 1,
    "label": "coding agent",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "agent",
+    "tokens": 2243,
+    "role": "Reads the startup load before each session, then works"
+   }
   },
   {
    "id": "maint",
@@ -55,7 +92,11 @@
    "role": "facilitator",
    "size": 1,
    "label": "maintainer",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "maintainer",
+    "role": "Writes the instructions the agent follows"
+   }
   }
  ],
  "teams": [
@@ -66,7 +107,12 @@
    "heading": 135,
    "size": 0.5,
    "members": 6,
-   "label": "374 contributors \u00b7 12 mo"
+   "label": "374 contributors \u00b7 12 mo",
+   "meta": {
+    "kind": "team",
+    "count": 374,
+    "role": "People who changed the repo in the last 12 months"
+   }
   }
  ],
  "clusters": [
@@ -75,7 +121,13 @@
    "u": 8.6,
    "v": 5.6,
    "r": 0.6,
-   "items": 24
+   "items": 24,
+   "meta": {
+    "kind": "ci",
+    "jobs": 32,
+    "workflows": 24,
+    "role": "Automated checks that run on each change"
+   }
   }
  ],
  "arrows": [

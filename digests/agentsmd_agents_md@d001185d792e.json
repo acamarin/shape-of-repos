@@ -1,7 +1,11 @@
 {
+ "tool": "shape-of-repos 0.2",
  "repo": "https://github.com/agentsmd/agents.md",
+ "kind": "github",
  "sha": "d001185d792e",
- "extracted_at": "2026-12-01T14:09:25Z",
+ "as_of": null,
+ "commit_date": "2026-09-10",
+ "extracted_at": "2026-12-01T20:46:39Z",
  "classes": {
   "code": {
    "files": 23,
@@ -24,8 +28,8 @@
    "tokens": 507
   },
   "other": {
-   "files": 29,
-   "tokens": 16022
+   "files": 0,
+   "tokens": 0
   }
  },
  "context": [
@@ -52,11 +56,12 @@
    }
   ]
  },
+ "referenced": [],
  "readme_tokens": 503,
  "ci": {
   "workflows": 0,
   "jobs": 0
  },
- "contributors_12m": 12,
+ "contributors_12m": 16,
  "risks": []
 }

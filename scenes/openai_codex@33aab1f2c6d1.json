@@ -9,7 +9,20 @@
    "v": 1.6,
    "size": 0.3,
    "label": "\u2026/code-mode-host/AGENTS.md \u00b7 <1k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "nested",
+    "path": "codex-rs/code-mode-host/AGENTS.md",
+    "tokens": 39,
+    "share": null,
+    "role": "Instructions for one folder; read when working there",
+    "refs": 0,
+    "broken": [],
+    "commits_behind": 23,
+    "last_commit": "2d1984b9f7",
+    "imports": [],
+    "mandatory": []
+   }
   },
   {
    "id": "t1",
@@ -17,7 +30,20 @@
    "v": 2.4,
    "size": 0.3,
    "label": "\u2026/sandbox_integrity/AGENTS.md \u00b7 <1k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "nested",
+    "path": "codex-rs/exec-server/src/sandbox_integrity/AGENTS.md",
+    "tokens": 679,
+    "share": null,
+    "role": "Instructions for one folder; read when working there",
+    "refs": 0,
+    "broken": [],
+    "commits_behind": 0,
+    "last_commit": "c332754aa3",
+    "imports": [],
+    "mandatory": []
+   }
   },
   {
    "id": "t2",
@@ -25,7 +51,20 @@
    "v": 1.6,
    "size": 0.3,
    "label": "\u2026/rollout-trace/AGENTS.md \u00b7 <1k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "nested",
+    "path": "codex-rs/rollout-trace/AGENTS.md",
+    "tokens": 225,
+    "share": null,
+    "role": "Instructions for one folder; read when working there",
+    "refs": 0,
+    "broken": [],
+    "commits_behind": 12,
+    "last_commit": "94fc729602",
+    "imports": [],
+    "mandatory": []
+   }
   },
   {
    "id": "t3",
@@ -33,7 +72,20 @@
    "v": 2.4,
    "size": 0.3,
    "label": "\u2026/bottom_pane/AGENTS.md \u00b7 <1k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "nested",
+    "path": "codex-rs/tui/src/bottom_pane/AGENTS.md",
+    "tokens": 141,
+    "share": null,
+    "role": "Instructions for one folder; read when working there",
+    "refs": 0,
+    "broken": [],
+    "commits_behind": 419,
+    "last_commit": "f0f483e8b2",
+    "imports": [],
+    "mandatory": []
+   }
   },
   {
    "id": "t4",
@@ -41,15 +93,29 @@
    "v": 1.6,
    "size": 0.3,
    "label": "+1 nested context \u00b7 <1k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "nested",
+    "path": "+1 nested context",
+    "tokens": 61,
+    "share": null,
+    "role": "Instructions for one folder; read when working there"
+   }
   },
   {
    "id": "t5",
    "u": 9.0,
    "v": 2.4,
    "size": 0.37,
-   "label": "docs \u00b7 249k",
-   "labelSize": 1.2
+   "label": "other docs \u00b7 249k",
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "aggregate",
+    "path": "other docs",
+    "tokens": 248579,
+    "share": null,
+    "role": "All other documentation, read on demand"
+   }
   },
   {
    "id": "code",
@@ -57,7 +123,13 @@
    "v": 5.0,
    "size": 1.0,
    "label": "code \u00b7 23703k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "code",
+    "tokens": 23703229,
+    "files": 7401,
+    "role": "Source code. Agents read parts of it, task by task"
+   }
   },
   {
    "id": "content",
@@ -65,7 +137,13 @@
    "v": 8.4,
    "size": 0.48,
    "label": "content/data \u00b7 1647k",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "content",
+    "tokens": 1646921,
+    "files": 631,
+    "role": "Content and data files"
+   }
   }
  ],
  "actors": [
@@ -77,7 +155,12 @@
    "role": "actor",
    "size": 1,
    "label": "coding agent",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "agent",
+    "tokens": 0,
+    "role": "Reads the startup load before each session, then works"
+   }
   },
   {
    "id": "maint",
@@ -87,7 +170,11 @@
    "role": "facilitator",
    "size": 1,
    "label": "maintainer",
-   "labelSize": 1.2
+   "labelSize": 1.2,
+   "meta": {
+    "kind": "maintainer",
+    "role": "Writes the instructions the agent follows"
+   }
   }
  ],
  "teams": [
@@ -98,7 +185,12 @@
    "heading": 135,
    "size": 0.5,
    "members": 6,
-   "label": "570 contributors \u00b7 12 mo"
+   "label": "570 contributors \u00b7 12 mo",
+   "meta": {
+    "kind": "team",
+    "count": 570,
+    "role": "People who changed the repo in the last 12 months"
+   }
   }
  ],
  "clusters": [
@@ -107,7 +199,13 @@
    "u": 8.6,
    "v": 5.6,
    "r": 0.6,
-   "items": 24
+   "items": 24,
+   "meta": {
+    "kind": "ci",
+    "jobs": 107,
+    "workflows": 28,
+    "role": "Automated checks that run on each change"
+   }
   }
  ],
  "arrows": [
@@ -170,7 +268,12 @@
    "d": 1.3,
    "severity": "medium",
    "label": "R-STALE",
-   "note": "419 non-doc commits since last update."
+   "note": "419 non-doc commits since last update.",
+   "meta": {
+    "kind": "risk",
+    "rule": "R-STALE",
+    "at": "codex-rs/tui/src/bottom_pane/AGENTS.md"
+   }
   }
  ],
  "notes": [
