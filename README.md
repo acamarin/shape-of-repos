@@ -1,8 +1,12 @@
 # Shape of repos
 
-Draw what it costs a human or a coding agent to read a repo well enough to act on it. The drawing uses The Shape of Clarity (TSC) notation.
+Draw what it costs a human or a coding agent to read a repo well enough to act on it. The drawing uses [The Shape of Clarity](https://www.alejandromarin.design/thinking/the-shape-of-clarity/) (TSC) notation.
 
 Clear thinking pays dividends. Confusion has a cost too: this tool shows where.
+
+![Shape of repos drawing withastro/astro: the coding agent, the files it must read before it starts (2,243 tokens), the code, the docs, the checks, and the people](docs/screenshot.png)
+
+*The app on [withastro/astro](https://github.com/withastro/astro) at commit 009ec24. The marks come from [The Shape of Clarity](https://www.alejandromarin.design/thinking/the-shape-of-clarity/): see the notation and its rules there.*
 
 ## Use
 
@@ -30,6 +34,7 @@ Python 3.8+, standard library only. The tool reads committed files at one revisi
 | `src/` | Extractor, scene builder, local app server, judge prompt |
 | `app/` | The interface (one HTML file, open SVG renderer) |
 | `estimator/` | Confusion cost estimator (one HTML file) |
+| `docs/` | README screenshot |
 
 ## Access
 
