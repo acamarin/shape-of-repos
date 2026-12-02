@@ -16,3 +16,4 @@ One line each, newest at the bottom. Status: ✅ in effect · ❓ needs owner.
 | D-010 | 2026-12-01 | Local-first app: Python serves the UI on 127.0.0.1 and runs the same extractor. One rules source, no hosting, nothing stored but local files. | ✅ |
 | D-011 | 2026-12-01 | Read repos from git objects at one revision (`ls-tree`, `show`), never the working tree. Enables `--as-of` and keeps ignored files out. | ✅ |
 | D-012 | 2026-12-01 | The app and estimator wear the AMD Design System (cream, glass, ink, one yellow, Inter only). Brand marks stay outside the open licences. | ✅ |
+| D-013 | 2026-12-02 | Agents face what they read (derived, not stored). 3D marks reuse the Shape of Shapes dart, light and painter's order; turntable camera only. | ✅ |

@@ -73,6 +73,10 @@ Context files: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.windsurf
 
 **Size:** `size = 0.3 + 0.7 × √(tokens / max_tokens_in_scene)`. The area grows with tokens. The floor keeps small files visible.
 
+**Facing:** agents face what they read: the weighted centre of the files whose arrows point at them (weight = arrow weight; dashed = 0.5). An agent that reads nothing faces what it acts on (its first outgoing arrow), and otherwise the code. Scenes from this tool set no `heading`; facing is derived.
+
+**3D:** agents and teams are the Shape of Shapes dart (same model, light and shading). The canvas is a turntable: it rotates around the vertical axis only, and the camera stays at the isometric angle. Labels stay level.
+
 **Label:** `name · Nk` (N = tokens / 1000, rounded).
 
 **State:** facts from the deterministic layer are solid. Items from the LLM are `state: "unverified"`.

@@ -254,26 +254,81 @@ function render(scene, digest, host, opts = {}) {
  return api;
 }
 
+// 3D marks follow The Shape of Shapes renderer: same projection (U = 48 px per unit, 30° isometric),
+// same dart model, same light (LU, LV), same face shading and painter's order.
+// The scene turns on a turntable: positions and facing vectors rotate on the ground plane,
+// then every vertex is projected again. Light and camera stay fixed, so shading changes as marks turn.
+const U3 = 48, LU = 0.3, LV = -0.6, LIFT_TILE = 0.12, LIFT_ACTOR = 0.22;
+const VIEW = [1 / Math.sqrt(3), -1 / Math.sqrt(3), 1 / Math.sqrt(3)];
+const LT = (() => { const n = Math.hypot(LU, LV, 1); return [-LU / n, -LV / n, 1 / n]; })();
+const S3 = (u, v, z) => { const [x, y] = P(u, v); return [x, y - z * U3]; };
+const TEAM_TRI = [[1.8, 0], [-1.02, -1.55], [-1.02, 1.55]];
+const TEAM_N = {1: [[0, 0]], 2: [[-0.4, -0.55], [-0.4, 0.55]], 3: [[-0.55, -0.75], [-0.55, 0.75], [0.55, 0]], 4: [[-0.55, -0.9], [-0.55, 0], [-0.55, 0.9], [0.55, 0]]};
+function teamLayout(n) {
+ if (n <= 4) return {pos: TEAM_N[n], tri: TEAM_TRI};
+ let k = 1; while (k * (k + 1) / 2 < n) k++;
+ const pos = []; let left = n;
+ for (let r = 0; left > 0; r++) { const m = Math.min(k - r, left); for (let j = 0; j < m; j++) pos.push([r * 1.1, (j - (m - 1) / 2) * 0.9]); left -= m; }
+ const back = -0.47, tip = Math.max(...pos.map(([f, s]) => f + (Math.abs(s) + 0.4) / 0.55)), W = (tip - back) * 0.55, d = 0.39 - (back + tip) / 2;
+ return {pos: pos.map(([f, s]) => [f + d, s]), tri: [[tip + d, 0], [back + d, -W], [back + d, W]]};
+}
+
+// One faceted dart at ground point (u, v), view space, facing unit vector fd (u, v components).
+function dart(g, u, v, fd, sz, col, shadows) {
+ const sd = [fd[1], -fd[0]], lift = LIFT_ACTOR * sz;
+ const V = (f, s, z) => [u + (f * fd[0] + s * sd[0]) * sz, v + (f * fd[1] + s * sd[1]) * sz, lift + z * sz];
+ const T = V(.56, 0, 0), L = V(-.4, -.42, 0), Rr = V(-.4, .42, 0), N = V(-.14, 0, .02), A = V(.02, 0, .17);
+ const faces = [[T, L, A], [L, N, A], [N, Rr, A], [Rr, T, A]];
+ const sg = el("g", {fill: "#000", opacity: ".14"}, shadows);
+ for (const f of faces) el("polygon", {points: pts(f.map(p => P(p[0] + p[2] * LU, p[1] + p[2] * LV)))}, sg);
+ faces.map(f => {
+  const [p, q, r] = f, e1 = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], e2 = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+  let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+  const m = Math.hypot(...n) || 1; n = n.map(x => x / m); if (n[2] < 0) n = n.map(x => -x);
+  const cc = [0, 1, 2].map(j => (p[j] + q[j] + r[j]) / 3);
+  return {f, b: n[0] * LT[0] + n[1] * LT[1] + n[2] * LT[2] - LT[2], d: cc[0] * VIEW[0] + cc[1] * VIEW[1] + cc[2] * VIEW[2]};
+ }).sort((x, y) => x.d - y.d).forEach(({f, b}) => {
+  const o = Math.min(b > 0 ? .38 : .24, Math.abs(b) * (b > 0 ? 1.6 : 0.9)), sp = pts(f.map(p => S3(...p)));
+  el("polygon", {points: sp, fill: col, stroke: col, "stroke-width": ".6", "stroke-linejoin": "round", class: "shape"}, g);
+  if (o > .02) el("polygon", {points: sp, fill: b > 0 ? "#fff" : "#000", "fill-opacity": o.toFixed(2)}, g);
+ });
+ el("polyline", {points: pts([T, A, N].map(p => S3(...p))), fill: "none", stroke: "#fff", "stroke-opacity": ".28", "stroke-width": ".8", "stroke-linejoin": "round"}, g);
+}
+
 function drawScene(world, scene, digest, F, theta, small, mid) {
  world.textContent = "";
  $("tip").style.display = "none";
  const c = Math.cos(theta), s = Math.sin(theta);
  const R = (u, v) => [F.cu + (u - F.cu) * c - (v - F.cv) * s, F.cv + (u - F.cu) * s + (v - F.cv) * c];
+ const RV = (du, dv) => [du * c - dv * s, du * s + dv * c];
  const Q = (u, v) => P(...R(u, v));
- const box = (u, v, w, d) => [Q(u - w / 2, v - d / 2), Q(u - w / 2, v + d / 2), Q(u + w / 2, v + d / 2), Q(u + w / 2, v - d / 2)];
- // screen angle of the plane's u axis, now versus at rest: turns the agent glyphs with the plane
- const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
- const turn = (ang(Q(F.cu, F.cv), Q(F.cu + 1, F.cv)) - ang(P(0, 0), P(1, 0))) * 180 / Math.PI;
+ const box = (u, v, w, d) => [R(u - w / 2, v - d / 2), R(u - w / 2, v + d / 2), R(u + w / 2, v + d / 2), R(u + w / 2, v - d / 2)];
  const pos = Object.fromEntries(F.all.map(n => [n.id, n]));
- const tips = [];
+ // "Agents face what they read": the weighted centre of the arrows that point at them;
+ // with none, what they act on (their first outgoing arrow); else the code.
+ const facing = id => {
+  const files = new Set(scene.nodes.map(n => n.id)); // agents read files, not people
+  const me = pos[id], ins = scene.arrows.filter(a => a.to === id && files.has(a.from));
+  let tu = 0, tv = 0, w = 0;
+  for (const a of ins) { const k = a.weight || (a.dashed ? 0.5 : 1); tu += pos[a.from].u * k; tv += pos[a.from].v * k; w += k; }
+  let t = w ? [tu / w, tv / w] : null;
+  if (!t) { const out = scene.arrows.find(a => a.from === id && pos[a.to]); const o = out ? pos[out.to] : pos.code; if (o) t = [o.u, o.v]; }
+  let d = t ? [t[0] - me.u, t[1] - me.v] : [-1, 1];
+  const L = Math.hypot(...d) || 1; d = [d[0] / L, d[1] / L];
+  return RV(...d);
+ };
+ const tips = [], layer = n => el("g", {"data-layer": n}, world);
+ const ground = layer("ground"), shadows = layer("shadows"), lines = layer("arrows"), objects = layer("objects"), labels = layer("labels");
+ const objs = []; // painter's order: far (top of screen) first
+ const lab = (x, y, text, size, weight, fill) => { if (!small) label(labels, x, y, text, size, weight, fill); };
 
- el("polygon", {points: pts([Q(F.u0, F.v0), Q(F.u0, F.v1), Q(F.u1, F.v1), Q(F.u1, F.v0)]), fill: "#efede6", stroke: "#dedbd1", "stroke-width": 1.5}, world);
+ el("polygon", {points: pts([R(F.u0, F.v0), R(F.u0, F.v1), R(F.u1, F.v1), R(F.u1, F.v0)].map(p => P(...p))), fill: "#efede6", stroke: "#dedbd1", "stroke-width": 1.5}, ground);
 
  for (const r of scene.risks) {
-  const g = el("g", {class: "hit"}, world), b = box(r.u, r.v, r.w + 0.4, r.d + 0.4);
+  const g = el("g", {class: "hit"}, ground), b = box(r.u, r.v, r.w + 0.4, r.d + 0.4).map(p => P(...p));
   el("polygon", {points: pts(b), fill: SEVHEX[r.severity], "fill-opacity": .16, stroke: SEVHEX[r.severity], "stroke-dasharray": "6 4", "stroke-width": 1.5}, g);
   const top = b.reduce((m, p) => p[1] < m[1] ? p : m);
-  if (!small) label(g, top[0], top[1] - 8, r.label, 11, 600, SEVHEX[r.severity]);
+  lab(top[0], top[1] - 8, r.label, 11, 600, SEVHEX[r.severity]);
   tips.push([g, {title: r.label + " · " + r.severity, lines: [r.note, "A sign to check, not a verdict."]}]);
  }
 
@@ -284,46 +339,61 @@ function drawScene(world, scene, digest, F, theta, small, mid) {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, cut = 26;
   x1 += dx / L * cut; y1 += dy / L * cut; x2 -= dx / L * cut; y2 -= dy / L * cut;
   const bend = a.bend ?? 0.15, qx = (x1 + x2) / 2 - dy * bend, qy = (y1 + y2) / 2 + dx * bend;
-  const p = el("path", {d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, fill: "none", stroke: "#A9A8B0", "stroke-width": 1.4 * (a.weight || 1), "stroke-linecap": "round", "marker-end": `url(#${mid})`}, world);
+  const p = el("path", {d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, fill: "none", stroke: "#A9A8B0", "stroke-width": 1.4 * (a.weight || 1), "stroke-linecap": "round", "marker-end": `url(#${mid})`}, lines);
   if (a.dashed) p.setAttribute("stroke-dasharray", "5 5");
-  if (a.label && !small) label(world, qx, qy - 4, a.label, 10, 400, "#56544d");
+  if (a.label) lab(qx, qy - 4, a.label, 10, 400, "#56544d");
  }
 
+ // interfaces: tiles floating just above the ground, shadow cast along the light
  for (const n of scene.nodes) {
-  const g = el("g", {class: "hit"}, world), r = 0.35 + n.size * 0.75, m = n.meta || {};
+  const r = 0.35 + n.size * 0.75, m = n.meta || {}, b = box(n.u, n.v, r, r);
   const soft = m.kind && m.kind !== "load" && m.kind !== "code" && m.kind !== "content";
-  el("polygon", {points: pts(box(n.u, n.v, r, r).map(([x, y]) => [x + 4, y + 3])), fill: "#000", "fill-opacity": .12}, g);
-  const b = box(n.u, n.v, r, r);
-  el("polygon", {points: pts(b), fill: "#c0e1e0", "fill-opacity": soft ? .45 : .86, stroke: "#85c8cb", "stroke-width": soft ? 1.5 : 3, class: "shape"}, g);
-  const [x] = Q(n.u, n.v), low = Math.max(...b.map(p => p[1]));
-  if (!small) label(g, x, low + 14, n.label);
-  tips.push([g, nodeTip(n, digest)]);
-  if (m.kind === "load" || m.kind === "referenced") g.addEventListener("click", () => openEstimator());
+  el("polygon", {points: pts(b.map(p => P(p[0] + LIFT_TILE * LU, p[1] + LIFT_TILE * LV))), fill: "#000", "fill-opacity": .12}, shadows);
+  const tile = b.map(p => S3(p[0], p[1], LIFT_TILE));
+  const [, cy] = Q(n.u, n.v);
+  objs.push({y: cy, draw(g) {
+   el("polygon", {points: pts(tile), fill: "#c0e1e0", "fill-opacity": soft ? .45 : .86, stroke: "#85c8cb", "stroke-width": soft ? 1.5 : 3, class: "shape"}, g);
+   tips.push([g, nodeTip(n, digest)]);
+   if (m.kind === "load" || m.kind === "referenced") g.addEventListener("click", () => openEstimator());
+  }});
+  lab(Q(n.u, n.v)[0], Math.max(...tile.map(p => p[1])) + 14, n.label, 11, 400);
  }
  for (const cl of scene.clusters) {
-  const g = el("g", {class: "hit"}, world), [cx, cy] = Q(cl.u, cl.v);
-  for (let i = 0; i < cl.items; i++) {
-   const t = 2 * Math.PI * i / cl.items;
-   el("circle", {cx: (cx + Math.cos(t) * 30 * cl.r * 1.6).toFixed(1), cy: (cy + Math.sin(t) * 18 * cl.r * 1.6).toFixed(1), r: 3.2, fill: "#85c8cb", class: "shape"}, g);
-  }
-  if (!small) label(g, cx, cy + 40, `${cl.meta?.jobs ?? cl.items} checks`);
-  tips.push([g, {title: "Automated checks", lines: [`${cl.meta?.jobs} jobs in ${cl.meta?.workflows} workflow file(s).`, cl.meta?.role]}]);
+  const [cx, cy] = Q(cl.u, cl.v);
+  objs.push({y: cy, draw(g) {
+   for (let i = 0; i < cl.items; i++) {
+    const t = 2 * Math.PI * i / cl.items;
+    el("circle", {cx: (cx + Math.cos(t) * 30 * cl.r * 1.6).toFixed(1), cy: (cy + Math.sin(t) * 18 * cl.r * 1.6).toFixed(1), r: 3.2, fill: "#85c8cb", class: "shape"}, g);
+   }
+   tips.push([g, {title: "Automated checks", lines: [`${cl.meta?.jobs} jobs in ${cl.meta?.workflows} workflow file(s).`, cl.meta?.role]}]);
+  }});
+  lab(cx, cy + 40, `${cl.meta?.jobs ?? cl.items} checks`, 11, 400);
  }
  for (const t of scene.teams) {
-  const g = el("g", {class: "hit"}, world), [x, y] = Q(t.u, t.v);
-  for (let i = 0; i < Math.min(t.members, 6); i++) agentGlyph(g, x - 30 + (i % 3) * 30, y - 10 + Math.floor(i / 3) * 18, 0.32, "#3a3a46", turn);
-  if (!small) label(g, x, y + 34, t.label);
-  tips.push([g, {title: t.label, lines: [t.meta?.role]}]);
+  const [u, v] = R(t.u, t.v), fd = facing(t.id), sd = [fd[1], -fd[0]], sz = 0.5;
+  const n = Math.max(1, Math.min(21, t.members || 4)), LY = teamLayout(n);
+  const G = (f, s2) => [u + (f * fd[0] + s2 * sd[0]) * sz, v + (f * fd[1] + s2 * sd[1]) * sz];
+  const [, cy] = P(u, v);
+  objs.push({y: cy, draw(g) {
+   el("polygon", {points: pts(LY.tri.map(([f, s2]) => P(...G(f, s2)))), fill: "transparent", stroke: "#3a3a46", "stroke-width": 1.2, "stroke-dasharray": "5 4", "stroke-linejoin": "round"}, g);
+   LY.pos.map(([f, s2]) => G(f, s2)).sort((a, b) => (a[0] - a[1]) - (b[0] - b[1])).forEach(([mu, mv]) => dart(g, mu, mv, fd, 0.8 * sz, "#3a3a46", shadows));
+   tips.push([g, {title: t.label, lines: [t.meta?.role]}]);
+  }});
+  lab(P(u, v)[0], cy + 44, t.label, 11, 400);
  }
  for (const a of scene.actors) {
-  const g = el("g", {class: "hit"}, world), [x, y] = Q(a.u, a.v);
-  agentGlyph(g, x, y, 0.6, a.role === "actor" ? "#e6835e" : "#3a3a46", turn);
-  if (!small) label(g, x, y + 34, a.label, 12, 600);
-  tips.push([g, a.role === "actor"
-   ? {title: "Coding agent", lines: [`Reads ${fmt(digest.load.tokens)} tokens before any work, every session.`, "Click to estimate what that costs."]}
-   : {title: "Maintainer", lines: [a.meta?.role]}]);
-  if (a.role === "actor") g.addEventListener("click", () => openEstimator());
+  const [u, v] = R(a.u, a.v), fd = facing(a.id), [x, cy] = P(u, v), actor = a.role === "actor";
+  objs.push({y: cy, draw(g) {
+   dart(g, u, v, fd, a.size || 1, actor ? "#e6835e" : "#3a3a46", shadows);
+   tips.push([g, actor
+    ? {title: "Coding agent", lines: [`Faces what it reads: ${fmt(digest.load.tokens)} tokens before any work, every session.`, "Click to estimate what that costs."]}
+    : {title: "Maintainer", lines: [a.meta?.role]}]);
+   if (actor) g.addEventListener("click", () => openEstimator());
+  }});
+  lab(x, cy + 30, a.label, 12, 600);
  }
+
+ objs.sort((p, q) => p.y - q.y).forEach(o => o.draw(el("g", {class: "hit"}, objects)));
  for (const [g, tip] of tips) bindTip(g, tip);
 }
 
