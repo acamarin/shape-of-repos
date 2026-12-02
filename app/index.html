@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shape of repos</title>
+<title>The Shape of repos</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600&display=swap" rel="stylesheet">
@@ -13,9 +13,11 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--brand-cream);color:var(--brand-ink);font:16px/24px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .wrap{max-width:1440px;margin:0 auto;padding:0 24px}
-header{padding:48px 0 24px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.symbol{width:40px;height:auto;color:var(--brand-ink);flex:0 0 auto}
+header.wrap{padding:96px 24px 88px}
+@media(max-width:640px){header.wrap{padding:56px 24px 48px}}
+a{color:inherit}
+.brandrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;justify-items:start}
+.symbol{width:64px;height:auto;color:var(--brand-ink);flex:0 0 auto}
 h1{font-size:36px;line-height:48px;font-weight:500;letter-spacing:-.02em;margin:0}
 .lede{margin:4px 0 24px;color:var(--color-muted);max-width:50ch}
 .eyebrow{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin:0 0 8px}
@@ -23,7 +25,7 @@ form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
 input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:var(--radius-full);border:0;padding:0 16px;background:#fff;color:var(--brand-ink);text-transform:none;letter-spacing:0}
 #src{width:min(560px,86vw)}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 24px;border-radius:var(--radius-full);border:0;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;color:var(--brand-ink);background:var(--color-card)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:var(--radius-full);border:0;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;color:var(--brand-ink);background:var(--color-card)}
 .btn:hover{background:#fff}
 .btn-primary{background:var(--brand-yellow)}
 .btn-primary:hover{background:var(--brand-yellow-light)}
@@ -33,7 +35,7 @@ input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand-ink);outline-offset:2px}
 #status{min-height:24px;font-size:14px;color:var(--color-muted);margin-top:12px}
 #status.err{color:var(--brand-ink);font-weight:600}
-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-bottom:64px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-bottom:64px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .card{background:linear-gradient(var(--glass-bg),var(--glass-bg)) padding-box,linear-gradient(to bottom,var(--glass-edge),transparent) border-box;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));border:1px solid transparent;border-radius:var(--radius-lg);padding:32px}
 @supports not (backdrop-filter:blur(1px)){.card{background:rgba(248,247,242,.72);border-color:var(--glass-edge)}}
@@ -46,7 +48,7 @@ h2{font-size:20px;line-height:24px;font-weight:500;letter-spacing:-.02em;margin:
 hr{border:0;border-top:1px solid var(--color-hairline);margin:16px 0}
 ul.risks{list-style:none;margin:0;padding:0}
 ul.risks li{padding:12px 0;border-bottom:1px solid var(--color-hairline);font-size:14px;line-height:20px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--radius-full);background:var(--color-card);font-size:12px;font-weight:500;margin-right:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:var(--radius-full);background:var(--color-card);font-size:12px;font-weight:500;margin-right:8px}
 .chip i{width:6px;height:6px;border-radius:50%;display:inline-block}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .legend{display:grid;grid-template-columns:28px 1fr;gap:8px 12px;align-items:center;font-size:14px;line-height:20px}
@@ -60,9 +62,12 @@ ul.risks li{padding:12px 0;border-bottom:1px solid var(--color-hairline);font-si
 #drawer.open{transform:none}
 #drawer .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--color-hairline)}
 #drawer iframe{border:0;flex:1;width:100%}
-footer{padding:48px 0 64px;border-top:1px solid var(--color-hairline);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-.logotype{width:180px;height:auto;color:var(--brand-ink);display:block}
-footer p{margin:0;color:var(--color-muted);font-size:14px;line-height:20px;max-width:60ch}
+footer.wrap{padding:48px 24px 64px}
+.credit{padding-top:24px;border-top:1px solid var(--color-hairline)}
+.credit .txt{display:grid;gap:16px;max-width:60ch}
+.logotype{width:112px;height:auto;color:var(--brand-ink);display:block}
+footer p{margin:0;color:var(--color-muted);font-size:14px;line-height:20px}
+.legend-note{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--color-muted)}
 footer a{color:inherit}
 g.hit{cursor:pointer}
 g.hit:hover .shape{filter:brightness(.96)}
@@ -71,13 +76,8 @@ g.hit:hover .shape{filter:brightness(.96)}
 </head>
 <body>
 <header class="wrap">
- <div class="top">
-  <div>
-   <span class="eyebrow">Agent experience · open source</span>
-   <h1>Shape of repos</h1>
-   <p class="lede">See what a person or an AI agent must read before it can act in a codebase.</p>
-  </div>
-  <a href="https://www.alejandromarin.design" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design (opens in a new tab)"><svg class="symbol" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 802 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <div class="brandrow">
+  <a href="https://www.alejandromarin.design/" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design home (opens in a new tab)"><svg class="symbol" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 802 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M666.64 689.1L640.18 484.66H137V683.93C137 822.09 242.38 935.64 376.92 942.44C381.17 942.66 385.48 942.77 389.74 942.77C504.6 942.77 605.28 865.37 634.57 754.55C635.052 752.722 636.224 751.151 637.84 750.17C648.149 743.987 656.389 734.882 661.517 724.01C666.644 713.137 668.427 700.987 666.64 689.1ZM576.18 724.1C559.18 817.1 475.11 883.64 380.18 878.88C279.55 873.79 200.72 788.18 200.72 683.95V548.33H584.82L603.33 695.74L580.79 699.14L576.18 724.1Z" fill="currentColor"/>
 <path d="M498.21 650.55C510.034 650.55 519.62 640.964 519.62 629.14C519.62 617.316 510.034 607.73 498.21 607.73C486.386 607.73 476.8 617.316 476.8 629.14C476.8 640.964 486.386 650.55 498.21 650.55Z" fill="currentColor"/>
 <path d="M459.05 439.41C542.24 439.41 609.93 371.72 609.93 288.53H540.4C540.4 304.62 535.629 320.348 526.69 333.726C517.751 347.104 505.046 357.53 490.181 363.688C475.316 369.845 458.96 371.456 443.179 368.317C427.399 365.178 412.904 357.43 401.527 346.053C390.15 334.676 382.402 320.181 379.263 304.401C376.124 288.62 377.735 272.264 383.892 257.399C390.05 242.534 400.476 229.829 413.854 220.89C427.232 211.951 442.96 207.18 459.05 207.18V137.66C375.86 137.66 308.18 205.34 308.18 288.53C308.18 371.72 375.86 439.41 459.05 439.41Z" fill="currentColor"/>
@@ -85,6 +85,11 @@ g.hit:hover .shape{filter:brightness(.96)}
 <path d="M235.38 439.41C248.966 439.412 262.247 435.385 273.545 427.839C284.842 420.292 293.648 409.565 298.848 397.014C304.049 384.462 305.411 370.651 302.761 357.325C300.112 344 293.571 331.76 283.965 322.152C274.359 312.545 262.119 306.002 248.794 303.351C235.47 300.699 221.658 302.059 209.106 307.258C196.554 312.457 185.825 321.261 178.277 332.557C170.729 343.853 166.7 357.134 166.7 370.72C166.7 388.936 173.936 406.406 186.815 419.288C199.695 432.169 217.164 439.407 235.38 439.41Z" fill="currentColor"/>
 <path d="M166.7 288.25L304.07 212.93L166.7 137.96V288.25Z" fill="currentColor"/>
 </svg></a>
+  <div>
+   <span class="eyebrow">Agent Experience Design</span>
+   <h1>The Shape of repos</h1>
+   <p class="lede">See what a person or an AI agent must read before it can act in a codebase.</p>
+  </div>
  </div>
  <form id="f">
   <label>Repository: a public GitHub URL or a local folder
@@ -116,6 +121,7 @@ g.hit:hover .shape{filter:brightness(.96)}
   </div>
   <h2>How to read it</h2>
   <div class="legend" id="legend"></div>
+  <p class="legend-note">The marks come from <a href="https://www.alejandromarin.design/thinking/the-shape-of-clarity/" target="_blank" rel="noopener noreferrer">The Shape of Clarity</a>, a visual notation for people, the interfaces they use and the risks between them.</p>
  </aside>
 </main>
 
@@ -126,8 +132,8 @@ g.hit:hover .shape{filter:brightness(.96)}
 </div>
 
 <footer class="wrap">
- <p>Shape of repos draws with The Shape of Clarity notation. It runs on your machine; nothing is uploaded. Code under Apache-2.0, notation under CC BY 4.0. The AMD symbol and logotype are not covered by these licences.</p>
- <a href="https://www.alejandromarin.design" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design (opens in a new tab)"><svg class="logotype" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 1509 806" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <div class="credit brandrow">
+  <a href="https://www.alejandromarin.design/" target="_blank" rel="noopener noreferrer" aria-label="AlejandroMarin.design home (opens in a new tab)"><svg class="logotype" role="img" aria-label="AlejandroMarin.design" viewBox="0 0 1509 806" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M479.997 758.753C477.407 758.753 474.818 757.89 472.229 756.164C469.747 754.329 467.698 751.74 466.079 748.396C464.461 744.943 463.652 740.79 463.652 735.935C463.652 729.462 464.515 722.557 466.241 715.22C468.075 707.884 470.287 700.548 472.876 693.212C475.465 685.875 478.001 678.971 480.482 672.497C481.669 669.369 483.125 667.265 484.852 666.186C486.578 664.999 488.843 664.406 491.648 664.406C498.014 664.406 501.196 667.588 501.196 673.954C501.196 675.033 500.711 677.136 499.74 680.265C498.769 683.286 497.474 687.008 495.856 691.431C494.346 695.855 492.727 700.656 491.001 705.834C489.383 710.905 487.872 716.084 486.47 721.37C485.175 726.549 484.15 731.457 483.395 736.097C485.877 732.321 488.628 727.627 491.648 722.017C494.777 716.299 498.068 710.312 501.52 704.054C505.08 697.797 508.641 691.971 512.201 686.577C515.761 681.074 519.268 676.597 522.72 673.145C526.172 669.692 529.463 667.966 532.592 667.966C535.289 667.966 537.824 668.505 540.198 669.584C542.679 670.555 544.837 672.497 546.671 675.41C548.505 678.215 549.907 682.261 550.878 687.548C551.957 692.834 552.497 699.793 552.497 708.424C552.497 712.739 552.497 716.497 553.229 720.607C554.092 724.599 554.985 730.496 557.852 734.478C586.932 774.867 544.911 764.777 534.21 736.097C531.513 728.76 530.164 718.781 530.164 706.158C530.164 705.834 530.164 705.295 530.164 704.54C530.164 701.195 530.11 698.228 530.002 695.639C530.002 693.05 529.84 690.946 529.517 689.328C527.683 692.672 525.471 696.664 522.882 701.303C520.4 705.942 517.703 710.905 514.79 716.191C511.877 721.37 508.856 726.495 505.728 731.565C502.599 736.528 499.47 741.059 496.342 745.159C493.321 749.259 490.408 752.549 487.603 755.031C484.798 757.512 482.262 758.753 479.997 758.753Z" fill="currentColor"/>
 <path d="M377.128 805.36C369.036 805.36 362.887 804.767 358.679 803.58C354.579 802.393 351.774 800.829 350.264 798.887C348.754 797.053 347.998 795.165 347.998 793.223C347.998 790.526 348.861 788.314 350.588 786.588C352.422 784.862 354.795 783.998 357.708 783.998C359.65 783.998 362.455 784.268 366.123 784.808C369.791 785.347 373.46 785.617 377.128 785.617C387.916 785.617 396.817 783.027 403.83 777.849C410.842 772.778 416.345 765.064 420.336 754.707C424.328 744.242 427.079 731.08 428.59 715.221C421.146 727.412 412.892 737.176 403.83 744.512C394.875 751.848 385.543 755.516 375.833 755.516C364.397 755.516 358.679 749.906 358.679 738.686C358.679 733.292 360.136 727.628 363.049 721.694C365.961 715.76 369.845 709.88 374.7 704.054C379.555 698.228 384.896 692.726 390.722 687.548C396.547 682.261 402.373 677.622 408.199 673.63C414.133 669.638 419.635 666.51 424.706 664.244C429.777 661.87 433.876 660.684 437.005 660.684C439.486 660.684 441.644 661.115 443.478 661.978C445.42 662.841 446.931 664.568 448.009 667.157C449.088 669.638 449.628 673.307 449.628 678.161C449.628 691.647 449.142 704.702 448.171 717.324C447.2 729.839 445.312 741.437 442.507 752.118C439.702 762.799 435.602 772.131 430.208 780.114C424.922 788.098 417.963 794.302 409.332 798.725C400.701 803.148 389.966 805.36 377.128 805.36ZM379.393 735.449C379.393 736.205 379.717 736.582 380.364 736.582C382.522 736.582 385.435 735.449 389.103 733.184C392.771 730.81 396.709 727.681 400.917 723.798C405.232 719.806 409.44 715.382 413.54 710.527C417.639 705.565 421.253 700.44 424.382 695.154C427.619 689.867 429.938 684.743 431.341 679.78C425.731 683.016 419.905 686.792 413.863 691.108C407.929 695.315 402.319 699.847 397.033 704.702C391.854 709.556 387.593 714.627 384.248 719.914C381.012 725.092 379.393 730.271 379.393 735.449Z" fill="currentColor"/>
 <path d="M335.038 761.18C332.017 761.18 329.32 760.155 326.947 758.106C324.681 756.056 323.548 752.711 323.548 748.072C323.548 745.591 323.872 742.084 324.519 737.553C325.275 733.022 326.245 728.113 327.432 722.827C328.619 717.432 329.914 712.092 331.316 706.805C332.827 701.519 334.283 696.826 335.686 692.726C337.088 688.519 338.329 685.39 339.408 683.34C340.81 680.859 342.105 679.348 343.292 678.809C344.586 678.161 345.827 677.838 347.014 677.838C349.171 677.838 351.167 678.485 353.001 679.78C354.943 681.074 355.914 683.933 355.914 688.357C355.914 690.083 355.591 692.888 354.943 696.772C354.296 700.548 353.487 704.971 352.516 710.042C351.545 715.113 350.466 720.345 349.279 725.739C348.2 731.134 347.122 736.258 346.043 741.113C345.072 745.86 344.263 749.852 343.615 753.089C343.076 755.786 341.943 757.782 340.217 759.077C338.599 760.479 336.872 761.18 335.038 761.18ZM353.649 661.817C350.089 661.817 346.798 660.792 343.777 658.742C340.756 656.584 339.246 653.293 339.246 648.87C339.246 645.202 340.163 642.235 341.997 639.969C343.831 637.704 345.989 636.086 348.47 635.115C351.059 634.036 353.325 633.496 355.267 633.496C357.209 633.496 359.367 633.928 361.74 634.791C364.114 635.546 366.164 637.003 367.89 639.16C369.724 641.21 370.641 644.177 370.641 648.061C370.641 650.65 369.724 653.024 367.89 655.181C366.056 657.231 363.79 658.85 361.093 660.036C358.504 661.223 356.022 661.817 353.649 661.817Z" fill="currentColor"/>
@@ -151,6 +157,11 @@ g.hit:hover .shape{filter:brightness(.96)}
 <path d="M244.88 252.455V1.73389H292.736V252.455H244.88Z" fill="currentColor"/>
 <path d="M152.93 190.035H70.3962L49.2426 252.455H0L86.0012 9.70984H137.325L223.326 252.455H174.083L152.93 190.035ZM140.099 149.462L111.663 62.0735L83.5738 149.462H140.099Z" fill="currentColor"/>
 </svg></a>
+  <div class="txt">
+   <p>The Shape of repos is drawn with <a href="https://www.alejandromarin.design/thinking/the-shape-of-clarity/" target="_blank" rel="noopener noreferrer">The Shape of Clarity</a> notation, by <a href="https://www.alejandromarin.design/" target="_blank" rel="noopener noreferrer">Alejandro Marin</a>. It runs on your machine; nothing is uploaded.</p>
+  <p>Code under Apache-2.0, notation under CC BY 4.0. The AMD symbol and logotype are not covered by these licences.</p>
+  </div>
+ </div>
 </footer>
 
 <script>
@@ -318,7 +329,10 @@ function legend() {
 }
 
 async function api(path, opts = {}) {
- const r = await fetch(path, {...opts, headers: {"X-Requested-By": "shape-of-repos", "Content-Type": "application/json"}});
+ if (location.protocol === "file:") throw new Error("Open the app through its local server: run `python3 src/app.py` in the shape-of-repos folder, then use http://127.0.0.1:8765");
+ let r;
+ try { r = await fetch(path, {...opts, headers: {"X-Requested-By": "shape-of-repos", "Content-Type": "application/json"}}); }
+ catch (e) { throw new Error("Can't reach the local app server. Is `python3 src/app.py` still running in Terminal?"); }
  const j = await r.json().catch(() => ({error: "Bad response"}));
  if (!r.ok) throw new Error(j.error || r.statusText);
  return j;
@@ -419,13 +433,14 @@ ${svg}
 <h2>Risks</h2><ul>${risks}</ul>
 <h2>What the repo holds (tokens are estimated at 4 characters each)</h2><table><tr><th>Class</th><th>Files</th><th>Tokens</th></tr>${rows}</table>
 ${est ? `<h2>Cost estimate (hypothesis)</h2><pre>${esc(est)}</pre>` : ""}
-${document.querySelector(".logotype").outerHTML.replace('class="logotype"','style="width:160px;height:auto;color:#3a3a46"')}
-<p class="m">Risks are signs to check, not verdicts. Dollar figures are estimates until measured.<br>Made with Shape of repos (Apache-2.0) · The Shape of Clarity notation (CC BY 4.0) · Alejandro Marin · https://www.alejandromarin.design</p>
+<a href="https://www.alejandromarin.design/" aria-label="AlejandroMarin.design home">${document.querySelector(".logotype").outerHTML.replace('class="logotype"','style="width:112px;height:auto;color:#3a3a46"')}</a>
+<p class="m">Risks are signs to check, not verdicts. Dollar figures are estimates until measured.<br>Made with Shape of repos (Apache-2.0) · <a href="https://www.alejandromarin.design/thinking/the-shape-of-clarity/">The Shape of Clarity</a> notation (CC BY 4.0) · <a href="https://www.alejandromarin.design/">Alejandro Marin</a></p>
 <script type="application/json" id="digest">${JSON.stringify(d).replace(/</g, "\\u003c")}<\/script></body></html>`;
  download("shape-of-the-repo_" + base() + ".html", html, "text/html");
 });
 
 legend();
+if (location.protocol === "file:") status("This page needs its local server. In Terminal, in the shape-of-repos folder, run: python3 src/app.py", true);
 refreshRuns();
 try { const s = localStorage.getItem("sor.src"); if (s) $("src").value = s; } catch (_) {}
 }

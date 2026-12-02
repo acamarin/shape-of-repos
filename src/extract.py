@@ -154,6 +154,7 @@ def ci_jobs(text: str) -> int:
 
 def open_source(src: str, work: Path):
     """Return (root, base_rev, kind, name). Remote repos are cloned into a cache."""
+    src = src.strip().strip('"\'').replace("\\ ", " ")  # pasted from Terminal: quotes or escaped spaces
     if os.path.isdir(os.path.expanduser(src)):
         root = Path(os.path.expanduser(src)).resolve()
         if not (root / ".git").exists():
