@@ -10,7 +10,7 @@ Clear thinking pays dividends. Confusion has a cost too: this tool shows where.
 python3 src/app.py        # opens http://127.0.0.1:8765 : paste a GitHub URL or a local folder path
 ```
 
-The app runs only on your machine. Nothing is uploaded, and there is no account. Hover a mark for details, click the agent to estimate the cost, pin a baseline to compare two versions (use **As of** for an earlier date), and download a report (HTML) or the data (JSON).
+The app runs only on your machine. Nothing is uploaded, and there is no account. It opens on an example (agentsmd/agents.md); paste your own repo to replace it. The drawing is a canvas: drag to rotate, Shift-drag to pan, ⌘/Ctrl-scroll to zoom, keys Q/E, +/−, arrows, F, 0. Hover a mark for details, click the agent to estimate the cost, pin a baseline to compare two versions (use **As of** for an earlier date), and download a report (HTML) or the data (JSON).
 
 Command line, same rules:
 

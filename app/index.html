@@ -13,18 +13,19 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--brand-cream);color:var(--brand-ink);font:16px/24px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .wrap{max-width:1440px;margin:0 auto;padding:0 24px}
-header.wrap{padding:96px 24px 88px}
-@media(max-width:640px){header.wrap{padding:56px 24px 48px}}
+header.wrap{padding:32px 24px 24px}
+@media(max-width:640px){header.wrap{padding:24px 24px 16px}}
 a{color:inherit}
 .brandrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;justify-items:start}
 .symbol{width:64px;height:auto;color:var(--brand-ink);flex:0 0 auto}
 h1{font-size:36px;line-height:48px;font-weight:500;letter-spacing:-.02em;margin:0}
-.lede{margin:4px 0 24px;color:var(--color-muted);max-width:50ch}
+.lede{margin:4px 0 16px;color:var(--color-muted);max-width:50ch}
 .eyebrow{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin:0 0 8px}
 form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
 input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:var(--radius-full);border:0;padding:0 16px;background:#fff;color:var(--brand-ink);text-transform:none;letter-spacing:0}
-#src{width:min(560px,86vw)}
+#src{width:min(480px,86vw)}
+#runs{max-width:280px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:var(--radius-full);border:0;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;color:var(--brand-ink);background:var(--color-card)}
 .btn:hover{background:#fff}
 .btn-primary{background:var(--brand-yellow)}
@@ -33,14 +34,27 @@ input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:
 .btn-dark:hover{background:var(--brand-yellow);color:var(--brand-ink)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand-ink);outline-offset:2px}
-#status{min-height:24px;font-size:14px;color:var(--color-muted);margin-top:12px}
+#status{min-height:24px;font-size:14px;color:var(--color-muted);margin-top:8px}
 #status.err{color:var(--brand-ink);font-weight:600}
 main.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-bottom:64px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:linear-gradient(var(--glass-bg),var(--glass-bg)) padding-box,linear-gradient(to bottom,var(--glass-edge),transparent) border-box;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));border:1px solid transparent;border-radius:var(--radius-lg);padding:32px}
+.card{position:relative;background:linear-gradient(var(--glass-bg),var(--glass-bg)) padding-box,linear-gradient(to bottom,var(--glass-edge),transparent) border-box;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));border:1px solid transparent;border-radius:var(--radius-lg);padding:32px}
 @supports not (backdrop-filter:blur(1px)){.card{background:rgba(248,247,242,.72);border-color:var(--glass-edge)}}
-#stage{position:relative;min-height:460px}
-#stage svg{width:100%;height:auto;display:block}
+#stage{position:relative;height:min(56vh,560px);min-height:360px;border-radius:var(--radius-md);touch-action:none;cursor:grab;outline:none;overflow:hidden}
+#stage:focus-visible{outline:2px solid var(--brand-ink);outline-offset:4px}
+#stage.turning{cursor:grabbing}#stage.panning,#stage.space{cursor:move}
+#canvas{position:absolute;inset:0}
+#stage svg{width:100%;height:100%;display:block;user-select:none}
+#bstage svg{width:100%;height:auto;display:block}
+.tools{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tools button{width:44px;height:44px;border-radius:var(--radius-full);border:0;background:var(--color-card);color:var(--brand-ink);display:grid;place-items:center;cursor:pointer}
+.tools button:hover{background:#fff}
+.tools button:focus-visible{outline:2px solid var(--brand-ink);outline-offset:2px}
+.tools svg{width:20px;height:20px}
+#vread{font-size:12px;color:var(--color-muted);font-variant-numeric:tabular-nums;padding:0 8px;min-width:88px;text-align:right}
+.hint{margin:8px 0 0;font-size:12px;line-height:16px;color:var(--color-muted)}
+.hint kbd{font:inherit;padding:0 4px;border-radius:4px;background:var(--color-card)}
+.example{display:inline-block;margin-left:8px;padding:0 8px;border-radius:var(--radius-full);background:var(--brand-yellow);color:var(--brand-ink);font-size:12px;font-weight:600;vertical-align:1px}
 #empty{color:var(--color-muted);padding:96px 16px;text-align:center;max-width:50ch;margin:0 auto}
 .big{font-size:36px;line-height:48px;font-weight:200;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .sub{color:var(--color-muted);font-size:14px;line-height:20px}
@@ -103,7 +117,17 @@ g.hit:hover .shape{filter:brightness(.96)}
 
 <main class="wrap">
  <section class="card">
-  <div id="stage"><div id="empty">Enter a repository and draw its shape. Hover a mark for details. Click the agent or a file to estimate the cost.</div></div>
+  <div id="stage" tabindex="0" aria-label="Repository shape. Drag to rotate, Shift-drag to pan, plus and minus to zoom."><div id="canvas"><div id="empty">Enter a repository and draw its shape. Hover a mark for details. Click the agent or a file to estimate the cost.</div></div>
+  <div class="tools" role="toolbar" aria-label="Canvas controls">
+   <span id="vread" aria-live="polite">0° · 100%</span>
+   <button type="button" id="rl" aria-label="Rotate left 15 degrees" title="Rotate left (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1 2 6.5"/></svg></button>
+   <button type="button" id="rr" aria-label="Rotate right 15 degrees" title="Rotate right (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v6h-6"/><path d="M19.5 10a8 8 0 1 0-2 6.5"/></svg></button>
+   <button type="button" id="zout" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+   <button type="button" id="zin" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button type="button" id="reset" aria-label="Reset view" title="Reset view (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M21 15v6h-6M3 3l7 7M21 21l-7-7"/></svg></button>
+  </div>
+  </div>
+  <p class="hint">Drag to rotate · <kbd>Shift</kbd> or <kbd>Space</kbd> + drag to pan · <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + scroll or pinch to zoom · <kbd>Q</kbd> <kbd>E</kbd> rotate · <kbd>+</kbd> <kbd>−</kbd> zoom · arrows pan · <kbd>F</kbd> fit · <kbd>0</kbd> reset. Click the canvas first to use the keys.</p>
   <div id="baseline"><h2>Baseline</h2><div id="bstage"></div></div>
  </section>
  <aside class="card" id="side">
@@ -185,102 +209,207 @@ function el(name, attrs, parent) {
  if (parent) parent.appendChild(e);
  return e;
 }
-function rect(u, v, w, d) { return [P(u - w / 2, v - d / 2), P(u - w / 2, v + d / 2), P(u + w / 2, v + d / 2), P(u + w / 2, v - d / 2)].map(p => p.join(",")).join(" "); }
+const pts = arr => arr.map(p => p.map(n => +n.toFixed(2)).join(",")).join(" ");
 
-function agentGlyph(g, x, y, s, color) {
- const a = el("g", {transform: `translate(${x} ${y}) scale(${s})`}, g);
+function agentGlyph(g, x, y, s, color, deg = 0) {
+ const a = el("g", {transform: `translate(${x} ${y}) rotate(${deg.toFixed(1)}) scale(${s})`}, g);
  el("polygon", {points: "26.7,23.6 -2.5,-19.4 -5.2,11.6 -11.5,2.4 -47.9,6.8", fill: "#000", opacity: ".12"}, a);
- for (const [pts, op, tint] of AGENT) {
-  el("polygon", {points: pts, fill: color, stroke: color, "stroke-width": ".6", "stroke-linejoin": "round", class: "shape"}, a);
-  el("polygon", {points: pts, fill: tint, "fill-opacity": op}, a);
+ for (const [pp, op, tint] of AGENT) {
+  el("polygon", {points: pp, fill: color, stroke: color, "stroke-width": ".6", "stroke-linejoin": "round", class: "shape"}, a);
+  el("polygon", {points: pp, fill: tint, "fill-opacity": op}, a);
  }
  return a;
 }
 
 function label(g, x, y, text, size = 11, weight = 400, fill = "#3a3a46") {
- const t = el("text", {x, y, "font-size": size, "font-weight": weight, fill, "text-anchor": "middle", "font-family": "Inter,system-ui,sans-serif"}, g);
+ // Labels never rotate: they stay horizontal at any scene angle, so they stay readable.
+ const t = el("text", {x: +x.toFixed(1), y: +y.toFixed(1), "font-size": size, "font-weight": weight, fill, "text-anchor": "middle", "font-family": "Inter,system-ui,sans-serif", "paint-order": "stroke", stroke: "#f8f7f2", "stroke-width": 3, "stroke-linejoin": "round"}, g);
  t.textContent = text.length > 34 ? text.slice(0, 33) + "…" : text;
  return t;
 }
 
-function render(scene, digest, host, small) {
- host.textContent = "";
- const svg = el("svg", {role: "img", "aria-label": scene.title});
- host.appendChild(svg);
- const defs = el("defs", {}, svg);
- const mk = el("marker", {id: (small ? "b" : "m") + "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"}, defs);
- el("path", {d: "M0,1 L9,5 L0,9", fill: "none", stroke: "#A9A8B0", "stroke-width": 1.6}, mk);
- const tips = [];
+// The scene lives on the (u, v) ground plane. Rotation turns the plane around its centre;
+// every mark is placed again through the isometric projection, so the drawing stays isometric.
+function frame(scene) {
  const all = [...scene.nodes, ...scene.actors, ...scene.teams, ...scene.clusters];
- const pos = Object.fromEntries(all.map(n => [n.id, n]));
  const us = all.map(n => n.u), vs = all.map(n => n.v);
  const u0 = Math.min(...us) - 1.4, u1 = Math.max(...us) + 1.4, v0 = Math.min(...vs) - 1.2, v1 = Math.max(...vs) + 1.2;
+ const cu = (u0 + u1) / 2, cv = (v0 + v1) / 2, R = Math.hypot(u1 - cu, v1 - cv);
+ const [cx, cy] = P(cu, cv), W = 2 * 41.57 * Math.SQRT2 * R + 80, H = 2 * 24 * Math.SQRT2 * R + 120;
+ return {all, u0, u1, v0, v1, cu, cv, cx, cy, vb: [cx - W / 2, cy - H / 2, W, H]};
+}
 
- // ground (environment) and bands
- el("polygon", {points: [P(u0, v0), P(u0, v1), P(u1, v1), P(u1, v0)].map(p => p.join(",")).join(" "), fill: "#efede6", stroke: "#dedbd1", "stroke-width": 1.5}, svg);
+function render(scene, digest, host, opts = {}) {
+ const small = !!opts.small, F = frame(scene);
+ host.textContent = "";
+ const svg = el("svg", {role: "img", "aria-label": scene.title, viewBox: F.vb.map(n => n.toFixed(1)).join(" "), preserveAspectRatio: "xMidYMid meet"});
+ host.appendChild(svg);
+ const defs = el("defs", {}, svg);
+ const mid = (small ? "b" : "m") + "arr";
+ const mk = el("marker", {id: mid, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"}, defs);
+ el("path", {d: "M0,1 L9,5 L0,9", fill: "none", stroke: "#A9A8B0", "stroke-width": 1.6}, mk);
+ const world = el("g", {}, svg);
+ const api = {svg, world, frame: F, draw(theta) { drawScene(world, scene, digest, F, theta, small, mid); }};
+ api.draw(opts.theta || 0);
+ return api;
+}
 
- // risks under everything
+function drawScene(world, scene, digest, F, theta, small, mid) {
+ world.textContent = "";
+ $("tip").style.display = "none";
+ const c = Math.cos(theta), s = Math.sin(theta);
+ const R = (u, v) => [F.cu + (u - F.cu) * c - (v - F.cv) * s, F.cv + (u - F.cu) * s + (v - F.cv) * c];
+ const Q = (u, v) => P(...R(u, v));
+ const box = (u, v, w, d) => [Q(u - w / 2, v - d / 2), Q(u - w / 2, v + d / 2), Q(u + w / 2, v + d / 2), Q(u + w / 2, v - d / 2)];
+ // screen angle of the plane's u axis, now versus at rest: turns the agent glyphs with the plane
+ const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+ const turn = (ang(Q(F.cu, F.cv), Q(F.cu + 1, F.cv)) - ang(P(0, 0), P(1, 0))) * 180 / Math.PI;
+ const pos = Object.fromEntries(F.all.map(n => [n.id, n]));
+ const tips = [];
+
+ el("polygon", {points: pts([Q(F.u0, F.v0), Q(F.u0, F.v1), Q(F.u1, F.v1), Q(F.u1, F.v0)]), fill: "#efede6", stroke: "#dedbd1", "stroke-width": 1.5}, world);
+
  for (const r of scene.risks) {
-  const g = el("g", {class: "hit"}, svg);
-  el("polygon", {points: rect(r.u, r.v, r.w + 0.4, r.d + 0.4), fill: SEVHEX[r.severity], "fill-opacity": .16, stroke: SEVHEX[r.severity], "stroke-dasharray": "6 4", "stroke-width": 1.5}, g);
-  const [x, y] = P(r.u - (r.w + 0.4) / 2, r.v + (r.d + 0.4) / 2);
-  if (!small) label(g, x + 34, y - 6, r.label, 11, 600, SEVHEX[r.severity]);
+  const g = el("g", {class: "hit"}, world), b = box(r.u, r.v, r.w + 0.4, r.d + 0.4);
+  el("polygon", {points: pts(b), fill: SEVHEX[r.severity], "fill-opacity": .16, stroke: SEVHEX[r.severity], "stroke-dasharray": "6 4", "stroke-width": 1.5}, g);
+  const top = b.reduce((m, p) => p[1] < m[1] ? p : m);
+  if (!small) label(g, top[0], top[1] - 8, r.label, 11, 600, SEVHEX[r.severity]);
   tips.push([g, {title: r.label + " · " + r.severity, lines: [r.note, "A sign to check, not a verdict."]}]);
  }
 
- // arrows
  for (const a of scene.arrows) {
   const A = pos[a.from], B = pos[a.to];
   if (!A || !B) continue;
-  let [x1, y1] = P(A.u, A.v), [x2, y2] = P(B.u, B.v);
+  let [x1, y1] = Q(A.u, A.v), [x2, y2] = Q(B.u, B.v);
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, cut = 26;
   x1 += dx / L * cut; y1 += dy / L * cut; x2 -= dx / L * cut; y2 -= dy / L * cut;
-  const b = a.bend ?? 0.15, cx = (x1 + x2) / 2 - dy * b, cy = (y1 + y2) / 2 + dx * b;
-  const p = el("path", {d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, fill: "none", stroke: "#A9A8B0", "stroke-width": 1.4 * (a.weight || 1), "stroke-linecap": "round", "marker-end": `url(#${small ? "b" : "m"}arr)`}, svg);
+  const bend = a.bend ?? 0.15, qx = (x1 + x2) / 2 - dy * bend, qy = (y1 + y2) / 2 + dx * bend;
+  const p = el("path", {d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, fill: "none", stroke: "#A9A8B0", "stroke-width": 1.4 * (a.weight || 1), "stroke-linecap": "round", "marker-end": `url(#${mid})`}, world);
   if (a.dashed) p.setAttribute("stroke-dasharray", "5 5");
-  if (a.label && !small) label(svg, cx, cy - 4, a.label, 10, 400, "#56544d");
+  if (a.label && !small) label(world, qx, qy - 4, a.label, 10, 400, "#56544d");
  }
 
- // nodes (interfaces)
  for (const n of scene.nodes) {
-  const g = el("g", {class: "hit"}, svg), r = 0.35 + n.size * 0.75, m = n.meta || {};
+  const g = el("g", {class: "hit"}, world), r = 0.35 + n.size * 0.75, m = n.meta || {};
   const soft = m.kind && m.kind !== "load" && m.kind !== "code" && m.kind !== "content";
-  el("polygon", {points: rect(n.u + 0.08, n.v - 0.08, r, r), fill: "#000", "fill-opacity": .12}, g);
-  el("polygon", {points: rect(n.u, n.v, r, r), fill: "#c0e1e0", "fill-opacity": soft ? .45 : .86, stroke: "#85c8cb", "stroke-width": soft ? 1.5 : 3, class: "shape"}, g);
-  const [x, y] = P(n.u, n.v);
-  if (!small) label(g, x, y + 24 * r * 0.5 + 16, n.label);
+  el("polygon", {points: pts(box(n.u, n.v, r, r).map(([x, y]) => [x + 4, y + 3])), fill: "#000", "fill-opacity": .12}, g);
+  const b = box(n.u, n.v, r, r);
+  el("polygon", {points: pts(b), fill: "#c0e1e0", "fill-opacity": soft ? .45 : .86, stroke: "#85c8cb", "stroke-width": soft ? 1.5 : 3, class: "shape"}, g);
+  const [x] = Q(n.u, n.v), low = Math.max(...b.map(p => p[1]));
+  if (!small) label(g, x, low + 14, n.label);
   tips.push([g, nodeTip(n, digest)]);
   if (m.kind === "load" || m.kind === "referenced") g.addEventListener("click", () => openEstimator());
  }
- for (const c of scene.clusters) {
-  const g = el("g", {class: "hit"}, svg), [cx, cy] = P(c.u, c.v);
-  for (let i = 0; i < c.items; i++) {
-   const t = 2 * Math.PI * i / c.items;
-   el("circle", {cx: cx + Math.cos(t) * 30 * c.r * 1.6, cy: cy + Math.sin(t) * 18 * c.r * 1.6, r: 3.2, fill: "#85c8cb", class: "shape"}, g);
+ for (const cl of scene.clusters) {
+  const g = el("g", {class: "hit"}, world), [cx, cy] = Q(cl.u, cl.v);
+  for (let i = 0; i < cl.items; i++) {
+   const t = 2 * Math.PI * i / cl.items;
+   el("circle", {cx: (cx + Math.cos(t) * 30 * cl.r * 1.6).toFixed(1), cy: (cy + Math.sin(t) * 18 * cl.r * 1.6).toFixed(1), r: 3.2, fill: "#85c8cb", class: "shape"}, g);
   }
-  if (!small) label(g, cx, cy + 40, `${c.meta?.jobs ?? c.items} checks`);
-  tips.push([g, {title: "Automated checks", lines: [`${c.meta?.jobs} jobs in ${c.meta?.workflows} workflow file(s).`, c.meta?.role]}]);
+  if (!small) label(g, cx, cy + 40, `${cl.meta?.jobs ?? cl.items} checks`);
+  tips.push([g, {title: "Automated checks", lines: [`${cl.meta?.jobs} jobs in ${cl.meta?.workflows} workflow file(s).`, cl.meta?.role]}]);
  }
  for (const t of scene.teams) {
-  const g = el("g", {class: "hit"}, svg), [x, y] = P(t.u, t.v);
-  for (let i = 0; i < Math.min(t.members, 6); i++) agentGlyph(g, x - 30 + (i % 3) * 30, y - 10 + Math.floor(i / 3) * 18, 0.32, "#3a3a46");
+  const g = el("g", {class: "hit"}, world), [x, y] = Q(t.u, t.v);
+  for (let i = 0; i < Math.min(t.members, 6); i++) agentGlyph(g, x - 30 + (i % 3) * 30, y - 10 + Math.floor(i / 3) * 18, 0.32, "#3a3a46", turn);
   if (!small) label(g, x, y + 34, t.label);
   tips.push([g, {title: t.label, lines: [t.meta?.role]}]);
  }
  for (const a of scene.actors) {
-  const g = el("g", {class: "hit"}, svg), [x, y] = P(a.u, a.v);
-  agentGlyph(g, x, y, 0.6, a.role === "actor" ? "#e6835e" : "#3a3a46");
+  const g = el("g", {class: "hit"}, world), [x, y] = Q(a.u, a.v);
+  agentGlyph(g, x, y, 0.6, a.role === "actor" ? "#e6835e" : "#3a3a46", turn);
   if (!small) label(g, x, y + 34, a.label, 12, 600);
   tips.push([g, a.role === "actor"
    ? {title: "Coding agent", lines: [`Reads ${fmt(digest.load.tokens)} tokens before any work, every session.`, "Click to estimate what that costs."]}
    : {title: "Maintainer", lines: [a.meta?.role]}]);
   if (a.role === "actor") g.addEventListener("click", () => openEstimator());
  }
-
- const bb = svg.getBBox();
- svg.setAttribute("viewBox", `${bb.x - 20} ${bb.y - 20} ${bb.width + 40} ${bb.height + 40}`);
  for (const [g, tip] of tips) bindTip(g, tip);
- return svg;
+}
+
+// ---- Canvas: rotate, zoom, pan (mouse, touch, keyboard) ----
+const view = {theta: 0, z: 1, px: 0, py: 0, fit: 1};
+let stageApi = null, drag = null, moved = false, spaceDown = false, raf = 0;
+const STEP = Math.PI / 12; // 15°
+
+function applyTransform() {
+ if (!stageApi) return;
+ const {cx, cy} = stageApi.frame;
+ stageApi.world.setAttribute("transform", `translate(${(view.px + cx).toFixed(2)} ${(view.py + cy).toFixed(2)}) scale(${view.z.toFixed(4)}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})`);
+ const deg = ((view.theta * 180 / Math.PI) % 360 + 360) % 360;
+ $("vread").textContent = `${Math.round(deg)}° · ${Math.round(view.z / view.fit * 100)}%`;
+}
+function redraw() {
+ if (raf) return;
+ raf = requestAnimationFrame(() => { raf = 0; if (stageApi) { stageApi.draw(view.theta); applyTransform(); } });
+}
+function svgPoint(e) { // client px -> svg user units
+ const r = stageApi.svg.getBoundingClientRect(), vb = stageApi.frame.vb, k = Math.max(vb[2] / r.width, vb[3] / r.height);
+ return [vb[0] + vb[2] / 2 + (e.clientX - r.left - r.width / 2) * k, vb[1] + vb[3] / 2 + (e.clientY - r.top - r.height / 2) * k, k];
+}
+function zoomAt(f, sx, sy) {
+ const {cx, cy} = stageApi.frame, z2 = Math.min(view.fit * 6, Math.max(view.fit * 0.4, view.z * f));
+ const wx = cx + (sx - cx - view.px) / view.z, wy = cy + (sy - cy - view.py) / view.z;
+ view.px = sx - cx - z2 * (wx - cx); view.py = sy - cy - z2 * (wy - cy); view.z = z2;
+ applyTransform();
+}
+function zoomCenter(f) { const {cx, cy} = stageApi.frame; zoomAt(f, cx, cy); }
+function rotate(d) { view.theta += d; redraw(); }
+function fitView() {
+ const F = stageApi.frame, c = Math.cos(view.theta), s = Math.sin(view.theta);
+ const corners = [[F.u0, F.v0], [F.u0, F.v1], [F.u1, F.v1], [F.u1, F.v0]].map(([u, v]) => P(F.cu + (u - F.cu) * c - (v - F.cv) * s, F.cv + (u - F.cu) * s + (v - F.cv) * c));
+ const xs = corners.map(p => p[0]), ys = corners.map(p => p[1]);
+ const bx = Math.min(...xs), by = Math.min(...ys) - 40, bw = Math.max(...xs) - bx, bh = Math.max(...ys) + 40 - by;
+ const [, , W, H] = F.vb, z = Math.min(W / bw, H / bh) * 0.94;
+ view.z = view.fit = z; view.px = -z * (bx + bw / 2 - F.cx); view.py = -z * (by + bh / 2 - F.cy);
+}
+function resetView() { view.theta = 0; fitView(); redraw(); }
+
+function bindCanvas() {
+ const st = $("stage");
+ st.addEventListener("pointerdown", e => {
+  if (!stageApi || e.target.closest(".tools")) return;
+  const pan = e.shiftKey || spaceDown || e.button === 1 || e.button === 2;
+  drag = {pan, x: e.clientX, y: e.clientY, theta: view.theta, px: view.px, py: view.py, k: svgPoint(e)[2]};
+  moved = false; st.setPointerCapture(e.pointerId); st.classList.add(pan ? "panning" : "turning");
+ });
+ st.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.hypot(dx, dy) > 4) moved = true;
+  if (!moved) return;
+  if (drag.pan) { view.px = drag.px + dx * drag.k; view.py = drag.py + dy * drag.k; applyTransform(); }
+  else { view.theta = drag.theta + dx * 0.008; redraw(); }
+ });
+ const end = () => { drag = null; st.classList.remove("panning", "turning"); };
+ st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
+ st.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+ st.addEventListener("contextmenu", e => { if (stageApi) e.preventDefault(); });
+ st.addEventListener("wheel", e => {
+  if (!stageApi) return;
+  if (e.ctrlKey || e.metaKey) { e.preventDefault(); const [sx, sy] = svgPoint(e); zoomAt(Math.exp(-e.deltaY * 0.002), sx, sy); }
+  else if (e.altKey) { e.preventDefault(); rotate(e.deltaY * 0.004); }
+ }, {passive: false});
+ st.addEventListener("keydown", e => {
+  if (!stageApi) return;
+  const k = e.key, panStep = 40 / view.z, map = {
+   "+": () => zoomCenter(1.2), "=": () => zoomCenter(1.2), "-": () => zoomCenter(1 / 1.2), "_": () => zoomCenter(1 / 1.2),
+   "0": resetView, "r": resetView, "R": resetView, "f": () => (fitView(), applyTransform()), "F": () => (fitView(), applyTransform()),
+   "q": () => rotate(-STEP), "Q": () => rotate(-STEP), "e": () => rotate(STEP), "E": () => rotate(STEP),
+   "[": () => rotate(-STEP), "]": () => rotate(STEP),
+   "ArrowLeft": () => e.shiftKey ? rotate(-STEP) : (view.px += panStep, applyTransform()),
+   "ArrowRight": () => e.shiftKey ? rotate(STEP) : (view.px -= panStep, applyTransform()),
+   "ArrowUp": () => (view.py += panStep, applyTransform()), "ArrowDown": () => (view.py -= panStep, applyTransform())};
+  if (k === " ") { spaceDown = true; st.classList.add("space"); e.preventDefault(); return; }
+  if (map[k] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); map[k](); }
+ });
+ st.addEventListener("keyup", e => { if (e.key === " ") { spaceDown = false; st.classList.remove("space"); } });
+ st.addEventListener("blur", () => { spaceDown = false; st.classList.remove("space"); });
+ $("zin").addEventListener("click", () => zoomCenter(1.2));
+ $("zout").addEventListener("click", () => zoomCenter(1 / 1.2));
+ $("rl").addEventListener("click", () => rotate(-STEP));
+ $("rr").addEventListener("click", () => rotate(STEP));
+ $("reset").addEventListener("click", resetView);
 }
 
 function nodeTip(n, d) {
@@ -297,6 +426,7 @@ function nodeTip(n, d) {
 function bindTip(g, tip) {
  const box = $("tip");
  g.addEventListener("mousemove", e => {
+  if (drag && moved) return;
   box.textContent = "";
   const b = document.createElement("b"); b.textContent = tip.title; box.appendChild(b);
   for (const l of tip.lines.filter(Boolean)) { const s = document.createElement("div"); s.className = "r"; s.textContent = l; box.appendChild(s); }
@@ -341,9 +471,11 @@ async function api(path, opts = {}) {
 function show(run) {
  current = run;
  const d = run.digest;
- render(run.scene, d, $("stage"), false);
+ Object.assign(view, {theta: 0, z: 1, px: 0, py: 0});
+ stageApi = render(run.scene, d, $("canvas"), {theta: 0}); fitView(); applyTransform();
  $("load").textContent = d.load.tokens.toLocaleString("en-US") + " tokens";
  $("meta").textContent = `${d.repo} · commit ${d.sha.slice(0, 7)} · ${d.commit_date || ""}${d.as_of ? " · as of " + d.as_of : ""}`;
+ if (run.example) { const t = document.createElement("span"); t.className = "example"; t.textContent = "Example"; $("meta").appendChild(t); }
  const ul = $("risks"); ul.textContent = "";
  if (!d.risks.length) { const li = document.createElement("li"); li.className = "sub"; li.textContent = "No risk found by the v0 rules."; ul.appendChild(li); }
  for (const r of d.risks) {
@@ -393,7 +525,7 @@ $("runs").addEventListener("change", async e => {
 });
 $("pin").addEventListener("click", () => {
  baseline = current; $("baseline").style.display = "block";
- render(baseline.scene, baseline.digest, $("bstage"), true); updateDelta();
+ render(baseline.scene, baseline.digest, $("bstage"), {small: true}); updateDelta();
  status("Pinned. Now draw another version (for example with an earlier As of date) to compare.");
 });
 
@@ -418,7 +550,9 @@ const base = () => current.digest.repo.replace(/^https?:\/\/github.com\//, "").r
 
 $("dig").addEventListener("click", () => download(base() + ".json", JSON.stringify(current.digest, null, 1), "application/json"));
 $("rep").addEventListener("click", () => {
- const d = current.digest, svg = new XMLSerializer().serializeToString($("stage").querySelector("svg"));
+ const d = current.digest, off = document.createElement("div");
+ off.style.cssText = "position:absolute;left:-99999px;top:0;width:960px"; document.body.appendChild(off);
+ const svg = new XMLSerializer().serializeToString(render(current.scene, d, off, {theta: view.theta}).svg); off.remove();
  let est = "";
  try { const f = $("frame").contentWindow; if (f && f.estimatorSummary) est = f.estimatorSummary(); } catch (_) {}
  const rows = Object.entries(d.classes).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.files}</td><td>${v.tokens.toLocaleString("en-US")}</td></tr>`).join("");
@@ -440,6 +574,13 @@ ${est ? `<h2>Cost estimate (hypothesis)</h2><pre>${esc(est)}</pre>` : ""}
 });
 
 legend();
+bindCanvas();
+const EXAMPLE = "digests/agentsmd_agents_md@d001185d792e.json"; // agentsmd/agents.md: the AGENTS.md standard's own site
+(async () => {
+ if (location.protocol === "file:") return;
+ try { const run = await api("/api/run?file=" + encodeURIComponent(EXAMPLE)); run.example = true; show(run); status("Example: agentsmd/agents.md, the site of the AGENTS.md standard. Paste your own repository above to replace it."); }
+ catch (_) { /* example missing: keep the empty state */ }
+})();
 if (location.protocol === "file:") status("This page needs its local server. In Terminal, in the shape-of-repos folder, run: python3 src/app.py", true);
 refreshRuns();
 try { const s = localStorage.getItem("sor.src"); if (s) $("src").value = s; } catch (_) {}
