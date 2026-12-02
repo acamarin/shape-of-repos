@@ -20,6 +20,6 @@ Open until final delivery: the **estimator**. It runs in the app (`/estimator/`)
 Kill criterion: if V2 fails on 3 repos, stop scaling and write up what you learned.
 
 Next three actions:
-1. Push `main`, then merge the v0.2 pull request (accepts D-003 licences).
-2. Run Test 01 in the app and save the report.
-3. Render the two article figures; publish the article.
+1. Run Test 01 in the app and save the report.
+2. Render the two article figures; publish the article.
+3. Host the estimator publicly and link it from the article.

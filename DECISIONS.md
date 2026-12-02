@@ -6,7 +6,7 @@ One line each, newest at the bottom. Status: ✅ in effect · ❓ needs owner.
 |---|---|---|---|
 | D-001 | 2026-12-01 | Lead with confusion (over-cost), not with token savings. | ✅ |
 | D-002 | 2026-12-01 | The LLM reads digests only, never the repo. Its output is `unverified`. | ✅ |
-| D-003 | 2026-12-01 | Code under Apache-2.0 with a NOTICE (credit travels with copies). Spec and glyphs under CC BY 4.0, like the TSC article. | ❓ merging the PR that adds LICENSE accepts it |
+| D-003 | 2026-12-01 | Code under Apache-2.0 with a NOTICE (credit travels with copies). Spec and glyphs under CC BY 4.0, like the TSC article. | ✅ accepted 2026-12-01: LICENSE, NOTICE and LICENSE-SPEC.md on `main` (eca284d) |
 | D-004 | 2026-12-01 | Build an open SVG renderer for the TSC subset. Shape of Shapes stays private. | ✅ v0 in `app/index.html` |
 | D-005 | 2026-12-01 | Python standard library only, until a dependency earns its place. | ✅ |
 | D-006 | 2026-12-01 | Docs = SPEC, ROADMAP, DECISIONS. After the first push, the roadmap moves to GitHub milestones. | ✅ |
